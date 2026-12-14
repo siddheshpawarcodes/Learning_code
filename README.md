@@ -57,6 +57,10 @@ Planning documents:
 - [assessments/](assessments/phase-assessments.md): a checkpoint at the end of every phase, plus [mixed practice](assessments/mixed-practice.md).
 - [cheatsheets/](cheatsheets/javascript-reference.md): a [JavaScript reference](cheatsheets/javascript-reference.md), a [complexity reference](cheatsheets/complexity-reference.md) and a [DSA patterns guide](cheatsheets/dsa-patterns.md).
 
+## Python tracks
+
+Beside the JavaScript course there are three Python tracks in [python/](python/README.md): **Python fundamentals**, **DSA in Python** and **Python for backend** (HTTP and REST, SQL, and a tested FastAPI project). Each lesson is one runnable file that checks its own claims. Check everything with `python3 python/run_all.py`.
+
 ## The curriculum
 
 <!-- BEGIN:inventory -->

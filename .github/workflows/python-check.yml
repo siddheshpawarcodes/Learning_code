@@ -1,0 +1,28 @@
+name: Python lessons
+
+# Separate from the Pages workflow on purpose: a Python problem never blocks the course site.
+on:
+  push:
+    branches: [main]
+    paths: ["python/**", ".github/workflows/python-check.yml"]
+  pull_request:
+    paths: ["python/**", ".github/workflows/python-check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r python/03-python-for-backend/03_fastapi_todo_api/requirements.txt
+      - run: python python/run_all.py --require-api
