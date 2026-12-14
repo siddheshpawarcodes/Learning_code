@@ -523,6 +523,46 @@
           "title": "Modules, packages and project layout"
         }
       ]
+    },
+    {
+      "id": "py6",
+      "dir": "python/06-build-it-yourself",
+      "title": "Build it yourself",
+      "why": "Four small projects: the functions are named and tested, you write the code and watch the checks turn green.",
+      "items": [
+        {
+          "file": "01_hangman.py",
+          "title": "Hangman engine"
+        },
+        {
+          "file": "02_expense_tracker.py",
+          "title": "Expense tracker"
+        },
+        {
+          "file": "03_bank_accounts.py",
+          "title": "Bank accounts"
+        },
+        {
+          "file": "04_log_analyzer.py",
+          "title": "Log analyzer"
+        },
+        {
+          "file": "solutions/01_hangman.py",
+          "title": "Solution: Hangman engine"
+        },
+        {
+          "file": "solutions/02_expense_tracker.py",
+          "title": "Solution: Expense tracker"
+        },
+        {
+          "file": "solutions/03_bank_accounts.py",
+          "title": "Solution: Bank accounts"
+        },
+        {
+          "file": "solutions/04_log_analyzer.py",
+          "title": "Solution: Log analyzer"
+        }
+      ]
     }
   ]
 }
