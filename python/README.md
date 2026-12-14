@@ -1,16 +1,18 @@
 # Python tracks
 
-Three tracks that sit beside the JavaScript course. Same teaching style: plain-English explanation first, then code you can run, then exercises.
+Five tracks that sit beside the JavaScript course. Same teaching style: plain-English explanation first, then code you can run, then exercises.
 
 | Track | Folder | Lessons | Needs `pip install`? |
 |---|---|---|---|
+| 0. Getting started (never coded before) | [00-getting-started](00-getting-started/) | 2 | No |
 | 1. Python fundamentals | [01-python-fundamentals](01-python-fundamentals/) | 3 | No |
 | 2. DSA in Python | [02-dsa-in-python](02-dsa-in-python/) | 4 | No |
 | 3. Python for backend | [03-python-for-backend](03-python-for-backend/) | 3 (one is a full FastAPI project) | Only lesson 3 |
+| 4. Industry skills (testing, typing, logging, CLI, Git) | [04-industry-skills](04-industry-skills/) | 4 | pytest for lesson 1 |
 
 ## How every lesson works
 
-Each lesson is **one runnable `.py` file**. The top of the file is the explanation, the body is small functions that prove their own claims with `assert`, and the bottom lists exercises.
+Each lesson is **one runnable `.py` file** (or a small project). The top of the file is the explanation, the body is small functions that prove their own claims with `assert`, and the bottom lists exercises.
 
 ```bash
 python3 python/01-python-fundamentals/01_basics_types_and_flow.py     # prints "OK" when every claim holds
@@ -20,27 +22,31 @@ Read a function, predict what each `assert` checks, then change a value and watc
 
 ## Suggested order
 
-1. **Fundamentals** (all 3 lessons), then
-2. **DSA in Python** and **Python for backend** in either order. DSA lesson 1 only needs fundamentals 1 and 2.
+1. **Never coded before?** Start with **Track 0**. Already comfortable reading code? Skip to Track 1.
+2. **Fundamentals** (all 3 lessons).
+3. **Industry skills, lessons 1 and 2** (testing and typing). Start testing your own code early, so the habit is already there when the code gets bigger.
+4. **DSA in Python** and **Python for backend**, in either order. DSA lesson 1 only needs fundamentals 1 and 2.
+5. **Industry skills, lessons 3 and 4** (logging/CLI and Git) any time. Git is worth learning on day one.
 
 The DSA lessons are Python versions of ideas the JavaScript course teaches in depth. When a topic feels fast, read the matching JavaScript phase for the slow, from-zero explanation and the 50 practice problems: [complexity](../04-complexity-analysis/), [data structures](../05-data-structures/), [searching and sorting](../06-searching-and-sorting/), [problem-solving patterns](../07-problem-solving-patterns/).
 
 ## Setup
 
-You need Python 3.9 or newer (`python3 --version`). Lessons 1 to 2 of backend and everything in the other tracks use only the standard library. For the FastAPI project, use a virtual environment so nothing touches your system Python:
+You need Python 3.9 or newer (`python3 --version`); Track 0 explains installing it. Everything runs on the standard library except the testing lesson (pytest) and the FastAPI project. Use a virtual environment so nothing touches your system Python:
 
 ```bash
 cd python/03-python-for-backend/03_fastapi_todo_api
 python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-pytest -q
+pip install -r requirements.txt      # also installs pytest, which lesson 1 of Track 4 needs
+cd ../..                             # back to python/
+python3 run_all.py                   # runs every lesson and both pytest projects
 ```
 
 ## Check everything at once
 
 ```bash
-python3 python/run_all.py            # runs every lesson, plus the API tests if FastAPI is installed
+python3 python/run_all.py            # runs every lesson, plus the pytest projects if their libraries are installed
 ```
 
 The same script runs in GitHub Actions on every push that touches `python/` (see `.github/workflows/python-check.yml`).

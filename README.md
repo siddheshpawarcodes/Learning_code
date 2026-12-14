@@ -59,7 +59,7 @@ Planning documents:
 
 ## Python tracks
 
-Beside the JavaScript course there are three Python tracks in [python/](python/README.md): **Python fundamentals**, **DSA in Python** and **Python for backend** (HTTP and REST, SQL, and a tested FastAPI project). Each lesson is one runnable file that checks its own claims. Check everything with `python3 python/run_all.py`.
+Beside the JavaScript course there are five Python tracks in [python/](python/README.md): **Getting started** (for people who have never coded), **Python fundamentals**, **DSA in Python**, **Python for backend** (HTTP and REST, SQL, and a tested FastAPI project) and **Industry skills** (testing with pytest, type hints, logging, command-line tools, Git and team workflow). Each lesson is one runnable file that checks its own claims. Check everything with `python3 python/run_all.py`.
 
 ## The curriculum
 
