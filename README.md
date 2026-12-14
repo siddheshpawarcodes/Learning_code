@@ -55,7 +55,7 @@ Planning documents:
 - [STUDY-PLAN.md](STUDY-PLAN.md): a realistic schedule for 1-2 hours a day, with practice, revision and rest.
 - [PROGRESS-TRACKER.md](PROGRESS-TRACKER.md): tick off lessons, problem groups and checkpoints.
 - [assessments/](assessments/phase-assessments.md): a checkpoint at the end of every phase, plus [mixed practice](assessments/mixed-practice.md).
-- [cheatsheets/](cheatsheets/javascript-reference.md): a [JavaScript reference](cheatsheets/javascript-reference.md), a [complexity reference](cheatsheets/complexity-reference.md) and a [DSA patterns guide](cheatsheets/dsa-patterns.md).
+- [cheatsheets/](cheatsheets/javascript-reference.md): a [JavaScript reference](cheatsheets/javascript-reference.md), a [Python reference](cheatsheets/python-reference.md), a [complexity reference](cheatsheets/complexity-reference.md) and a [DSA patterns guide](cheatsheets/dsa-patterns.md).
 
 ## Python tracks
 

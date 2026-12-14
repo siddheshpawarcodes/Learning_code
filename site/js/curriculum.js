@@ -19,6 +19,7 @@ export const CHEATSHEETS = [
   { path: 'cheatsheets/javascript-reference.md', title: 'JavaScript reference' },
   { path: 'cheatsheets/dsa-patterns.md', title: 'DSA patterns' },
   { path: 'cheatsheets/complexity-reference.md', title: 'Complexity reference' },
+  { path: 'cheatsheets/python-reference.md', title: 'Python reference' },
 ];
 
 export async function loadModel() {

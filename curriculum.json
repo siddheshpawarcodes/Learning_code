@@ -349,6 +349,7 @@
     "cheatsheets/javascript-reference.md",
     "cheatsheets/complexity-reference.md",
     "cheatsheets/dsa-patterns.md",
+    "cheatsheets/python-reference.md",
     "scripts/validate-project.js"
   ],
   "tracks": [
