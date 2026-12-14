@@ -205,6 +205,17 @@
   outline: 2px solid var(--accent, #2f81f7);
   outline-offset: 2px;
 }
+/* Python traceback inside an error block */
+.rn-trace {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--rn-text);
+}
 .rn-hint {
   margin-top: 8px;
   font: 13px/1.45 var(--font, system-ui, sans-serif);

@@ -1,7 +1,8 @@
 // In-browser code runner: Run buttons on ```js blocks and editable "Starter code" areas.
-import { workerMain } from './worker-source.js?v=20261105';
-import { RUN_TIMEOUT_MS } from './config.js?v=20261105';
-import * as store from './store.js?v=20261105';
+import { workerMain } from './worker-source.js?v=20261214';
+import { RUN_TIMEOUT_MS, PY_RUN_TIMEOUT_MS, PYODIDE_BASE, PYODIDE_SRI } from './config.js?v=20261214';
+import { pyWorkerMain } from './py-worker-source.js?v=20261214';
+import * as store from './store.js?v=20261214';
 
 // The console-style styles live in their own stylesheet, added to the page once.
 if (typeof document !== 'undefined' && !document.querySelector('link[data-runner-css]')) {
@@ -91,6 +92,7 @@ function append(panel, node) {
   const stick = body.scrollHeight - body.scrollTop - body.clientHeight < 40;
   body.appendChild(node);
   if (stick) body.scrollTop = body.scrollHeight;
+  return node;
 }
 
 const LEVEL_LABEL = { error: 'Error: ', warn: 'Warning: ' };
@@ -412,9 +414,132 @@ export function runCode(code, panel, onStart, onEnd, hooks) {
 }
 
 // ---------------------------------------------------------------------------
+// Python runs: Pyodide inside ONE shared worker (see py-worker-source.js), so the runtime is
+// downloaded and started once per visit. Stop and timeouts end that worker; the next run starts a new one.
+// ---------------------------------------------------------------------------
+let pyWorker = null;
+let pyBlobUrl = null;
+let activePyPanel = null;
+
+function getPyWorker() {
+  if (!pyWorker) {
+    if (!pyBlobUrl) pyBlobUrl = URL.createObjectURL(new Blob(['(' + pyWorkerMain.toString() + ')();'], { type: 'text/javascript' }));
+    pyWorker = new Worker(pyBlobUrl);
+  }
+  return pyWorker;
+}
+
+function killPyWorker() {
+  if (pyWorker) {
+    pyWorker.terminate();
+    pyWorker = null;
+  }
+}
+
+// The last traceback frame that sits in the learner's own file (used for the red line marker).
+function pyErrorLine(text, name) {
+  const re = new RegExp('File "' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '", line (\\d+)', 'g');
+  let line = 0;
+  let m;
+  while ((m = re.exec(text))) line = Number(m[1]);
+  return line;
+}
+
+// hooks (optional): { onError({line, col}) } used by the editable editor.
+export function runPython(code, name, panel, onStart, onEnd, hooks) {
+  stopRun(panel);
+  if (activePyPanel && activePyPanel !== panel) stopRun(activePyPanel, true);
+  const { body } = parts.get(panel);
+  panel.hidden = false;
+  body.textContent = '';
+  setChip(panel, 'run', 'Starting...');
+  if (panel.getBoundingClientRect().top > window.innerHeight - 70) {
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panel.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  }
+  let worker;
+  try {
+    worker = getPyWorker();
+  } catch (e) {
+    addLine(panel, 'error', 'This browser could not start a Web Worker: ' + e.message);
+    setChip(panel, 'err', 'Error');
+    return;
+  }
+  const rec = { worker: { terminate: killPyWorker }, onEnd, timer: 0, settled: false };
+  running.set(panel, rec);
+  activePyPanel = panel;
+  onStart && onStart();
+
+  const end = () => {
+    clearTimeout(rec.timer);
+    if (running.get(panel) === rec) running.delete(panel);
+    if (activePyPanel === panel) activePyPanel = null;
+    onEnd && onEnd();
+  };
+  const conclude = (kind, text) => {
+    if (!hasOutput(panel)) append(panel, el('div', 'rn-empty', '(no output)'));
+    setChip(panel, kind, text);
+    end();
+  };
+  const fail = (title, hint, warn) => {
+    const box = append(panel, el('div', 'rn-error' + (warn ? ' rn-error-warn' : '')));
+    box.appendChild(el('div', 'rn-err-title', title));
+    if (hint) box.appendChild(el('div', 'rn-hint', hint));
+    return box;
+  };
+
+  worker.onmessage = (ev) => {
+    const m = ev.data;
+    if (rec.settled || running.get(panel) !== rec) return;
+    if (m.t === 'status') {
+      setChip(panel, 'run', 'Loading Python...');
+      addNote(panel, m.text);
+    } else if (m.t === 'started') {
+      setChip(panel, 'run', 'Running...');
+      rec.timer = setTimeout(() => {
+        if (rec.settled) return;
+        rec.settled = true;
+        killPyWorker();
+        fail('Stopped: ran longer than ' + PY_RUN_TIMEOUT_MS / 1000 + ' seconds.', 'Check for an endless loop (a while loop that never ends).' + (hasOutput(panel) ? ' The output above was printed before the run was stopped.' : ''), true);
+        conclude('warn', 'Stopped: timed out');
+      }, PY_RUN_TIMEOUT_MS);
+    } else if (m.t === 'out') {
+      addLine(panel, m.level, m.text);
+    } else if (m.t === 'error') {
+      rec.settled = true;
+      if (m.kind === 'python') {
+        const box = fail('Python stopped with an error');
+        box.appendChild(el('pre', 'rn-trace', m.text));
+        if (/EOFError: EOF when reading a line/.test(m.text)) {
+          box.appendChild(el('div', 'rn-hint', 'input() cannot wait for typing here. Put the value in a variable instead, or run the file on your computer with python3.'));
+        }
+        const line = pyErrorLine(m.text, name);
+        if (line && hooks && hooks.onError) hooks.onError({ line, col: 1 });
+      } else {
+        killPyWorker(); // so the next Run starts a fresh download
+        fail('The Python runtime failed: ' + m.text, 'Check your internet connection and press Run again. You can also run this file on your computer with python3.');
+      }
+      conclude('err', 'Error');
+    } else if (m.t === 'done') {
+      rec.settled = true;
+      conclude('ok', 'Done in ' + fmtMs(m.ms || 0));
+    }
+  };
+  worker.onerror = (ev) => {
+    ev.preventDefault();
+    if (rec.settled) return;
+    rec.settled = true;
+    killPyWorker();
+    fail('The Python runner failed: ' + (ev.message || 'it could not start.'), 'Check your internet connection and press Run again.');
+    conclude('err', 'Error');
+  };
+  worker.postMessage({ code, name, cfg: { base: PYODIDE_BASE, integrity: PYODIDE_SRI } });
+}
+
+// ---------------------------------------------------------------------------
 // Static runnable block
 // ---------------------------------------------------------------------------
-function buildBlock(pre, lang, runnable) {
+function buildBlock(pre, lang, runnable, name) {
   const codeEl = pre.querySelector('code') || pre;
   const code = codeEl.textContent.replace(/\n$/, '');
   highlight(codeEl, lang);
@@ -441,8 +566,8 @@ function buildBlock(pre, lang, runnable) {
     run.setAttribute('aria-label', 'Run this code');
     run.addEventListener('click', () => {
       if (running.has(panel)) return stopRun(panel, true);
-      runCode(
-        code,
+      const go = runnable === 'py' ? runPython.bind(null, code, name || 'lesson.py') : runCode.bind(null, code);
+      go(
         panel,
         () => (run.textContent = 'Stop'),
         () => (run.textContent = 'Run')
@@ -467,9 +592,9 @@ function insertText(ta, text) {
   ta.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-function handleTab(ta, shift) {
+function handleTab(ta, shift, unit = '  ') {
   const { value, selectionStart: s, selectionEnd: e } = ta;
-  if (s === e && !shift) return insertText(ta, '  ');
+  if (s === e && !shift) return insertText(ta, unit);
   const lineStart = value.lastIndexOf('\n', s - 1) + 1;
   const block = value.slice(lineStart, e);
   const lines = block.split('\n');
@@ -477,15 +602,15 @@ function handleTab(ta, shift) {
   let total = 0;
   const out = lines.map((l, i) => {
     if (shift) {
-      const m = /^( {1,2}|\t)/.exec(l);
+      const m = new RegExp('^( {1,' + unit.length + '}|\t)').exec(l);
       const cut = m ? m[0].length : 0;
       if (i === 0) first = -cut;
       total -= cut;
       return l.slice(cut);
     }
-    if (i === 0) first = 2;
-    total += 2;
-    return '  ' + l;
+    if (i === 0) first = unit.length;
+    total += unit.length;
+    return unit + l;
   });
   ta.setRangeText(out.join('\n'), lineStart, e, 'preserve');
   ta.selectionStart = Math.max(lineStart, s + first);
@@ -493,10 +618,12 @@ function handleTab(ta, shift) {
   ta.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-function buildEditor(pre, starter, draftKey) {
+// opts (optional): { py: { name } } makes this a Python editor that runs with Pyodide.
+function buildEditor(pre, starter, draftKey, opts) {
+  const py = opts && opts.py;
   const wrap = el('div', 'cb editor');
   const bar = el('div', 'cb-bar');
-  bar.appendChild(el('span', 'cb-lang', 'js - editable'));
+  bar.appendChild(el('span', 'cb-lang', py ? 'python - editable' : 'js - editable'));
   const actions = el('span', 'cb-actions');
   const reset = button('Reset', 'small ghost');
   const run = button('Run', 'small primary');
@@ -510,7 +637,7 @@ function buildEditor(pre, starter, draftKey) {
   gutter.setAttribute('aria-hidden', 'true');
   const ta = document.createElement('textarea');
   ta.className = 'ed-text';
-  ta.setAttribute('aria-label', 'Editable starter code');
+  ta.setAttribute('aria-label', py ? 'Editable Python code' : 'Editable starter code');
   ta.setAttribute('wrap', 'off');
   ta.spellcheck = false;
   ta.autocapitalize = 'off';
@@ -575,19 +702,27 @@ function buildEditor(pre, starter, draftKey) {
   };
 
   const hint = el('p', 'ed-hint');
-  hint.append(
-    'Add your own checks under the function, for example ',
-    el('code', '', "assert.equal(fn(1), 1);"),
-    '. ',
-    el('code', '', 'assert'),
-    ' is ready to use. Ctrl+Enter (Cmd+Enter on Mac) runs. Tab indents; press Esc then Tab to leave the box.'
-  );
+  if (py) {
+    hint.append(
+      'Change anything, then press Run: read, run, change, run. A lesson prints ',
+      el('code', '', 'OK'),
+      ' on its last line when all its checks pass. Your edits are kept in this browser; Reset restores the lesson. Ctrl+Enter (Cmd+Enter on Mac) runs. Tab indents; press Esc then Tab to leave the box.'
+    );
+  } else {
+    hint.append(
+      'Add your own checks under the function, for example ',
+      el('code', '', "assert.equal(fn(1), 1);"),
+      '. ',
+      el('code', '', 'assert'),
+      ' is ready to use. Ctrl+Enter (Cmd+Enter on Mac) runs. Tab indents; press Esc then Tab to leave the box.'
+    );
+  }
   const panel = makePanel();
   parts.get(panel).onClear = clearMarker;
 
   const layout = () => {
     const n = ta.value.split('\n').length;
-    ta.rows = Math.min(Math.max(n, 4), 26);
+    ta.rows = Math.min(Math.max(n, 4), py ? 32 : 26);
     let g = '';
     for (let i = 1; i <= n; i++) g += i + '\n';
     gutter.textContent = g;
@@ -608,19 +743,16 @@ function buildEditor(pre, starter, draftKey) {
   let escaped = false;
   const doRun = () => {
     clearMarker();
-    runCode(
-      ta.value,
-      panel,
-      () => (run.textContent = 'Stop'),
-      () => (run.textContent = 'Run'),
-      { onError: markLine, goto: goTo }
-    );
+    const onStart = () => (run.textContent = 'Stop');
+    const onEnd = () => (run.textContent = 'Run');
+    if (py) runPython(ta.value, py.name, panel, onStart, onEnd, { onError: markLine });
+    else runCode(ta.value, panel, onStart, onEnd, { onError: markLine, goto: goTo });
   };
   ta.addEventListener('keydown', (ev) => {
     if (ev.key === 'Tab' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
       if (escaped) return;
       ev.preventDefault();
-      handleTab(ta, ev.shiftKey);
+      handleTab(ta, ev.shiftKey, py ? '    ' : '  ');
     } else if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
       ev.preventDefault();
       doRun();
@@ -658,6 +790,13 @@ export function decorateCode(root, ctx) {
     const m = /language-([\w-]+)/.exec(codeEl.className);
     const lang = m ? m[1].toLowerCase() : '';
     const isJs = lang === 'js' || lang === 'javascript';
+    const isPy = lang === 'python' || lang === 'py';
+
+    // A whole Python lesson file that can run in the browser -> editable area
+    if (isPy && ctx.python === 'edit') {
+      buildEditor(pre, codeEl.textContent.replace(/\n$/, ''), ctx.path + '|' + ctx.key, { py: { name: ctx.name || 'lesson.py' } });
+      continue;
+    }
 
     // "Starter code" list item -> editable area
     const li = isJs ? pre.closest('li') : null;
@@ -666,6 +805,6 @@ export function decorateCode(root, ctx) {
       buildEditor(pre, codeEl.textContent.replace(/\n$/, ''), ctx.path + '|' + ctx.key);
       continue;
     }
-    buildBlock(pre, lang, isJs);
+    buildBlock(pre, lang, isJs ? 'js' : false);
   }
 }

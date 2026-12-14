@@ -773,6 +773,19 @@ function validateProject(ctx) {
       report.error('project', 'assessments/phase-' + phase.id + '-checkpoint.md', 1, 'phase checkpoint is missing');
     }
   }
+  // Python tracks: each track folder needs a README, and every listed lesson file must exist.
+  // (The Python code itself is checked by python/run_all.py in its own workflow.)
+  for (const track of manifest.tracks || []) {
+    if (!exists(path.join(ctx.root, track.dir, 'README.md'))) {
+      report.error('project', track.dir + '/README.md', 1, 'Python track README is missing');
+    }
+    for (const item of track.items || []) {
+      const name = typeof item === 'string' ? item : item.file;
+      if (!exists(path.join(ctx.root, track.dir, name))) {
+        report.error('project', track.dir + '/' + name, 1, 'Python track file is missing');
+      }
+    }
+  }
   // Tests folder.
   const testsDir = path.join(ctx.root, 'tests');
   if (!exists(testsDir) || fs.readdirSync(testsDir).filter((name) => name.endsWith('.test.js')).length === 0) {

@@ -350,5 +350,139 @@
     "cheatsheets/complexity-reference.md",
     "cheatsheets/dsa-patterns.md",
     "scripts/validate-project.js"
+  ],
+  "tracks": [
+    {
+      "id": "py0",
+      "dir": "python/00-getting-started",
+      "title": "Getting started",
+      "why": "Never coded before? Install Python, run your first programs and learn to read errors.",
+      "items": [
+        {
+          "file": "01_your_first_programs.py",
+          "title": "Your first programs"
+        },
+        {
+          "file": "02_reading_errors_and_debugging.py",
+          "title": "Reading errors and debugging"
+        }
+      ]
+    },
+    {
+      "id": "py1",
+      "dir": "python/01-python-fundamentals",
+      "title": "Python fundamentals",
+      "why": "Values, collections, classes, errors and files: the language itself.",
+      "items": [
+        {
+          "file": "01_basics_types_and_flow.py",
+          "title": "Basics, types and flow"
+        },
+        {
+          "file": "02_collections_and_comprehensions.py",
+          "title": "Collections and comprehensions"
+        },
+        {
+          "file": "03_classes_errors_and_files.py",
+          "title": "Classes, errors and files"
+        }
+      ]
+    },
+    {
+      "id": "py2",
+      "dir": "python/02-dsa-in-python",
+      "title": "DSA in Python",
+      "why": "Big-O, stacks, queues, trees, graphs, sorting and dynamic programming, in Python.",
+      "items": [
+        {
+          "file": "01_complexity_lists_hashing.py",
+          "title": "Complexity, lists and hashing"
+        },
+        {
+          "file": "02_stacks_queues_linked_lists.py",
+          "title": "Stacks, queues and linked lists"
+        },
+        {
+          "file": "03_trees_heaps_graphs.py",
+          "title": "Trees, heaps and graphs"
+        },
+        {
+          "file": "04_sorting_search_recursion_dp.py",
+          "title": "Sorting, search, recursion and DP"
+        }
+      ]
+    },
+    {
+      "id": "py3",
+      "dir": "python/03-python-for-backend",
+      "title": "Python for backend",
+      "why": "HTTP, SQL, FastAPI, security, async and a JWT-secured capstone API.",
+      "items": [
+        {
+          "file": "01_http_and_rest_stdlib.py",
+          "title": "HTTP and REST",
+          "run": "local",
+          "why": "It starts a real web server and uses threads, which a browser tab cannot do."
+        },
+        {
+          "file": "02_sql_with_sqlite3.py",
+          "title": "SQL with sqlite3"
+        },
+        {
+          "file": "03_fastapi_todo_api/README.md",
+          "title": "FastAPI Todo API (project)",
+          "run": "local",
+          "why": "It is a project with installed libraries and tests, so it runs in a terminal."
+        },
+        {
+          "file": "04_passwords_tokens_and_api_security.py",
+          "title": "Passwords, tokens and API security",
+          "run": "local",
+          "why": "It uses password hashing (PBKDF2) that the browser's Python does not include."
+        },
+        {
+          "file": "05_async_and_concurrency.py",
+          "title": "Async and concurrency",
+          "run": "local",
+          "why": "It uses real threads and timing, which a browser tab cannot do."
+        },
+        {
+          "file": "06_sqlalchemy_orm.py",
+          "title": "SQLAlchemy ORM"
+        },
+        {
+          "file": "07_capstone_reading_list_api/README.md",
+          "title": "Capstone: Reading List API (project)",
+          "run": "local",
+          "why": "It is a project with installed libraries and tests, so it runs in a terminal."
+        }
+      ]
+    },
+    {
+      "id": "py4",
+      "dir": "python/04-industry-skills",
+      "title": "Industry skills",
+      "why": "Testing, typing, logging, command-line tools and a clean Git workflow.",
+      "items": [
+        {
+          "file": "01_testing_with_pytest/README.md",
+          "title": "Testing with pytest (project)",
+          "run": "local",
+          "why": "pytest is a tool you run in a terminal."
+        },
+        {
+          "file": "02_typing_and_dataclasses.py",
+          "title": "Typing and dataclasses"
+        },
+        {
+          "file": "03_logging_config_and_cli.py",
+          "title": "Logging, config and CLI"
+        },
+        {
+          "file": "04_git_and_team_workflow.md",
+          "title": "Git and team workflow"
+        }
+      ]
+    }
   ]
 }

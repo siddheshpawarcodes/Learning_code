@@ -1,11 +1,11 @@
 // App shell: sidebar, hash router, home dashboard, topic pages, progress UI, menu.
-import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261105';
-import * as store from './store.js?v=20261105';
-import { loadModel, unitForPath, prevNext, unitPath, GUIDES, CHEATSHEETS } from './curriculum.js?v=20261105';
-import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261105';
-import { decorateCode } from './runner.js?v=20261105';
-import { icon } from './icons.js?v=20261105';
-import { setupSearch } from './search.js?v=20261105';
+import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261214';
+import * as store from './store.js?v=20261214';
+import { loadModel, unitForPath, prevNext, unitPath, GUIDES, CHEATSHEETS } from './curriculum.js?v=20261214';
+import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261214';
+import { decorateCode } from './runner.js?v=20261214';
+import { icon } from './icons.js?v=20261214';
+import { setupSearch } from './search.js?v=20261214';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -28,7 +28,7 @@ function h(tag, attrs, ...kids) {
 let model = null;
 let navToken = 0;
 let currentPath = null;
-const sidebar = { links: new Map(), unitLinks: new Map(), phaseCounts: new Map(), phaseBars: new Map(), phaseEls: new Map() };
+const sidebar = { links: new Map(), unitLinks: new Map(), phaseCounts: new Map(), phaseBars: new Map(), phaseEls: new Map(), trackCounts: new Map(), trackBars: new Map() };
 let pageRefresh = null; // called when progress changes, to update the open page header
 
 // ---------- availability learned from real fetches (never probed, to keep the console quiet) ----------
@@ -88,8 +88,15 @@ function refreshProgressUI() {
     const pb = sidebar.phaseBars.get(phase.id);
     if (pb) pb.style.width = (phase.units.length ? (d / phase.units.length) * 100 : 0) + '%';
   }
+  for (const track of model.tracks) {
+    const d = track.units.filter(unitDone).length;
+    const c = sidebar.trackCounts.get(track.id);
+    if (c) c.textContent = d + '/' + track.units.length;
+    const pb = sidebar.trackBars.get(track.id);
+    if (pb) pb.style.width = (track.units.length ? (d / track.units.length) * 100 : 0) + '%';
+  }
   for (const [id, a] of sidebar.unitLinks) {
-    const unit = model.units.find((u) => u.id === id);
+    const unit = model.units.find((u) => u.id === id) || model.pyUnits.find((u) => u.id === id);
     if (!unit) continue;
     const state = a.querySelector('.state');
     const isDone = unitDone(unit);
@@ -165,6 +172,40 @@ function buildSidebar() {
     }
     d.append(list);
     nav.append(d);
+  }
+
+  if (model.tracks.length) {
+    nav.append(h('p', { class: 'nav-heading' }, 'Python'));
+    for (const track of model.tracks) {
+      const count = h('span', { class: 'pcount' }, '');
+      const pbar = h('span', { class: 'pbar-fill' });
+      sidebar.trackCounts.set(track.id, count);
+      sidebar.trackBars.set(track.id, pbar);
+      const d = h(
+        'details',
+        { class: 'nav-phase' },
+        h(
+          'summary',
+          { title: 'Python: ' + track.title },
+          h('span', { class: 'pnum' }, 'py'),
+          h('span', { class: 'ptext' }, h('span', { class: 'ptitle' }, track.title), h('span', { class: 'pbar' }, pbar)),
+          count
+        )
+      );
+      d.dataset.track = track.id;
+      const list = h('div', { class: 'nav-list' });
+      list.append(navLink(track.readme, 'Track overview'));
+      for (const item of track.items) {
+        const a = navLink(item.path, '', (el) => {
+          el.className = 'nav-link nav-topic';
+          el.append(h('span', { class: 'num' }, item.label), h('span', { class: 't' }, item.title), h('span', { class: 'state' }));
+        });
+        sidebar.unitLinks.set(item.id, a);
+        list.append(a);
+      }
+      d.append(list);
+      nav.append(d);
+    }
   }
 
   const more = (title, items, iconName) => {
@@ -290,6 +331,8 @@ function pageHeader(path, meta) {
     if (meta.topic) crumb.append(' · Level ' + meta.topic.level + ' · about ' + meta.topic.hours + ' hours');
     frag.append(crumb);
   }
+  const track = meta && meta.track;
+  if (track) frag.append(h('p', { class: 'crumb' }, h('a', { href: routeFor(track.readme) }, 'Python: ' + track.title)));
   pageRefresh = null;
   if (meta && meta.topic) {
     const t = meta.topic;
@@ -548,6 +591,31 @@ function renderHome() {
     );
   }
   wrap.append(grid);
+
+  if (model.tracks.length) {
+    wrap.append(h('h2', { class: 'section-h' }, 'Python tracks'), h('p', { class: 'muted' }, 'Read, edit and run Python lessons in your browser, then build backend projects on your computer.'));
+    const pyGrid = h('div', { class: 'phases' });
+    for (const track of model.tracks) {
+      const t = track.units.length;
+      const d = track.units.filter(unitDone).length;
+      const next = track.units.find((u) => !unitDone(u)) || track.units[0];
+      const label = d === 0 ? 'Start' : d === t ? 'Review' : 'Continue';
+      const p = pctOf(d, t);
+      pyGrid.append(
+        h(
+          'article',
+          { class: 'phase-card' },
+          h('div', { class: 'pc-top' }, h('span', { class: 'num-badge' }, 'py'), h('span', { class: 'pct-pill' }, p + '%')),
+          h('h3', {}, track.title),
+          h('p', { class: 'why' }, track.why),
+          h('div', { class: 'thin-bar', role: 'presentation' }, h('i', { style: 'width:' + p + '%' })),
+          h('p', { class: 'muted pc-count' }, d + ' of ' + t + ' lessons done'),
+          h('a', { class: 'btn primary', href: routeFor(next ? unitPath(next) : track.readme), 'aria-label': label + ' Python track: ' + track.title }, label)
+        )
+      );
+    }
+    wrap.append(pyGrid);
+  }
   main.append(wrap, footer());
   highlightNav(null);
   currentPath = null;
@@ -593,14 +661,25 @@ async function renderCode(path, meta, token) {
     return;
   }
   const name = path.split('/').pop();
-  article.append(
-    h('h1', {}, name),
-    h('p', { class: 'muted' }, 'A runnable file. Press Run to execute it here, or ', h('a', { href: encodeURI(path), target: '_blank', rel: 'noopener' }, 'open the raw file'), ' to run it with Node on your computer.')
-  );
-  const pre = h('pre', {}, h('code', { class: 'language-js', text: res.text.replace(/\n$/, '') }));
+  const isPy = name.endsWith('.py');
+  const rawLink = h('a', { href: encodeURI(path), target: '_blank', rel: 'noopener' }, 'open the raw file');
+  // A Python file runs in the browser only when curriculum.json says so; any other .py file (a project's code) is read-only.
+  const pyRun = isPy && meta.item && meta.item.run === 'browser';
+  article.append(h('h1', {}, name));
+  if (!isPy) {
+    article.append(h('p', { class: 'muted' }, 'A runnable file. Press Run to execute it here, or ', rawLink, ' to run it with Node on your computer.'));
+  } else if (pyRun) {
+    article.append(h('p', { class: 'muted' }, 'This Python runs right here in your browser. Change anything and press Run, or ', rawLink, ' to run it on your computer with python3. The first run downloads the Python runtime (about 10 MB, then it is cached).'));
+  } else {
+    const why = (meta.item && meta.item.why) || 'It is part of a project that needs installed libraries and a terminal.';
+    article.append(
+      h('p', { class: 'notice' }, 'This file does not run in the browser. ' + why + ' Run it on your computer: ', h('code', {}, 'python3 ' + name), ' (inside its folder), or ', rawLink, '. Setup steps are in the track overview and the project README.')
+    );
+  }
+  const pre = h('pre', {}, h('code', { class: 'language-' + (isPy ? 'python' : 'js'), text: res.text.replace(/\n$/, '') }));
   const holder = h('div', {}, pre);
   article.append(holder);
-  decorateCode(holder, { path, key: 'file' });
+  decorateCode(holder, { path, key: 'file', name, python: pyRun ? 'edit' : 'view' });
   main.append(article);
   const pn = pageNav(path);
   if (pn) main.append(pn);
@@ -682,7 +761,7 @@ async function render(force) {
   }, 250);
   let title = null;
   if (path.endsWith('.md')) title = await renderMarkdown(path, meta, token);
-  else if (path.endsWith('.js')) {
+  else if (path.endsWith('.js') || path.endsWith('.py')) {
     await renderCode(path, meta, token);
     title = meta.title;
   } else {

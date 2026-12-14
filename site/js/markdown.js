@@ -1,6 +1,6 @@
 // Markdown -> DOM: rendering, link rewriting, heading ids, task-list checkboxes, code blocks.
-import * as store from './store.js?v=20261105';
-import { decorateCode } from './runner.js?v=20261105';
+import * as store from './store.js?v=20261214';
+import { decorateCode } from './runner.js?v=20261214';
 
 export function slugify(text) {
   return text
@@ -57,7 +57,7 @@ function rewriteLinks(root, basePath) {
       if (!r) continue;
       let path = r.path;
       if (path === '' || path.endsWith('/')) path += 'README.md';
-      if (/\.(md|js)$/.test(path)) {
+      if (/\.(md|js|py)$/.test(path)) {
         a.setAttribute('href', routeFor(path, r.hash));
       } else {
         // any other file: link to the raw file on this same site

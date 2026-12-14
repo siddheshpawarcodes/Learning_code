@@ -30,7 +30,11 @@ Read a function, predict what each `assert` checks, then change a value and watc
 
 The DSA lessons are Python versions of ideas the JavaScript course teaches in depth. When a topic feels fast, read the matching JavaScript phase for the slow, from-zero explanation and the 50 practice problems: [complexity](../04-complexity-analysis/), [data structures](../05-data-structures/), [searching and sorting](../06-searching-and-sorting/), [problem-solving patterns](../07-problem-solving-patterns/).
 
-## Setup
+## On the website
+
+Every track is in the site's sidebar under **Python**. Lessons marked as runnable open in an editor: change anything, press **Run** (or Ctrl+Enter / Cmd+Enter) and the output appears underneath, with errors shown as a real Python traceback and the failing line highlighted. Nothing is installed and nothing leaves your browser; the first run downloads the Python runtime (about 10 MB, then cached). Lessons that need threads, password hashing, installed libraries or a terminal are shown read-only, with the exact command to run them on your computer.
+
+## On your computer
 
 You need Python 3.9 or newer (`python3 --version`); Track 0 explains installing it. Everything runs on the standard library except the testing lesson (pytest), the SQLAlchemy lesson and the two FastAPI projects. Use a virtual environment so nothing touches your system Python:
 

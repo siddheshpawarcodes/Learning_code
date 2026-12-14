@@ -47,3 +47,35 @@ test('arrays come before the topics that rely on them, and classes come with dyn
   assert.ok(index('graph-fundamentals') < index('depth-first-search'));
   assert.ok(index('big-o-notation') < index('brute-force-vs-optimized'));
 });
+
+// ---- Python tracks (the optional "tracks" list that puts the Python lessons on the site)
+
+const { checkTracks } = require('../scripts/lib/curriculum');
+const fs = require('node:fs');
+
+test('every Python track listed in curriculum.json points at real files', () => {
+  assert.ok((manifest.tracks || []).length > 0, 'curriculum.json should list the Python tracks');
+  assert.deepEqual(checkTracks(manifest), []);
+  for (const track of manifest.tracks) {
+    assert.ok(fs.existsSync(path.join(ROOT, track.dir, 'README.md')), track.dir + '/README.md is missing');
+    for (const item of track.items) {
+      assert.ok(fs.existsSync(path.join(ROOT, track.dir, item.file)), track.dir + '/' + item.file + ' is missing');
+    }
+  }
+});
+
+test('checkTracks reports bad ids, bad items and local lessons without a reason', () => {
+  const bad = {
+    tracks: [
+      { id: 'a', dir: 'x', title: 'A', items: [{ file: 'one.py' }, { file: 'one.py' }, { file: 'notes.txt' }, { file: 'two.py', run: 'maybe' }, { file: 'three.py', run: 'local' }] },
+      { id: 'a', dir: 'y', title: 'B', items: [] },
+    ],
+  };
+  const text = checkTracks(bad).join('\n');
+  assert.match(text, /needs a unique id/);
+  assert.match(text, /lists "one.py" twice/);
+  assert.match(text, /not a \.py or \.md file/);
+  assert.match(text, /has run "maybe"/);
+  assert.match(text, /needs a "why"/);
+  assert.match(text, /needs at least one item/);
+});

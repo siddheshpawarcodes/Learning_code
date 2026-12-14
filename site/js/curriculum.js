@@ -4,7 +4,7 @@
 const pad = (n) => String(n).padStart(2, '0');
 
 function titleFromFile(file) {
-  const base = file.replace(/\.(md|js)$/, '').replace(/^\d+-/, '').replace(/-/g, ' ');
+  const base = file.replace(/\.(md|js|py)$/, '').replace(/^\d+[-_]/, '').replace(/[-_]/g, ' ');
   return base.charAt(0).toUpperCase() + base.slice(1);
 }
 
@@ -92,6 +92,35 @@ export async function loadModel() {
     phases.push(phase);
   }
 
+  // Python tracks (a separate list in curriculum.json: they have no problem sets or checkpoints).
+  // Each item is a lesson file in "<track dir>/"; run is 'browser' (Pyodide) or 'local' (needs a terminal).
+  const tracks = [];
+  const pyUnits = [];
+  for (const t of manifest.tracks || []) {
+    const track = { id: t.id, dir: t.dir, title: t.title, why: t.why || '', readme: t.dir + '/README.md', items: [], units: [] };
+    pages.set(track.readme, { title: t.title + ': overview', track, kind: 'track' });
+    for (const raw of t.items || []) {
+      const file = typeof raw === 'string' ? raw : raw.file;
+      const path = t.dir + '/' + file;
+      const isPy = file.endsWith('.py');
+      const item = {
+        kind: 'pylesson',
+        id: path,
+        path,
+        title: (raw && raw.title) || titleFromFile(file),
+        track,
+        label: pad(track.items.length + 1),
+        run: isPy ? (raw && raw.run === 'local' ? 'local' : 'browser') : null,
+        why: (raw && raw.why) || '',
+      };
+      track.items.push(item);
+      track.units.push(item);
+      pyUnits.push(item);
+      pages.set(path, { title: item.title, item, track, kind: isPy ? 'pycode' : 'pyguide' });
+    }
+    tracks.push(track);
+  }
+
   const assessments = [{ path: 'assessments/phase-assessments.md', title: 'Assessments overview' }];
   for (const phase of phases) {
     assessments.push({ path: 'assessments/phase-' + phase.id + '-checkpoint.md', title: 'Phase ' + phase.id + ' checkpoint' });
@@ -102,7 +131,7 @@ export async function loadModel() {
   // Prefix sequence with the Phase 0 README so "next" from the roadmap flows in.
   const units = phases.flatMap((p) => p.units);
 
-  return { manifest, phases, topics, pages, sequence, units, assessments };
+  return { manifest, phases, topics, pages, sequence, units, assessments, tracks, pyUnits };
 }
 
 // Which sequence entry (topic or guide) a path belongs to, if any.
@@ -110,14 +139,15 @@ export function unitForPath(model, path) {
   const meta = model.pages.get(path);
   if (!meta) return null;
   if (meta.topic) return meta.topic;
-  if (meta.item && meta.item.kind === 'guide') return meta.item;
+  if (meta.item && (meta.item.kind === 'guide' || meta.item.kind === 'pylesson')) return meta.item;
   return null;
 }
 
 export function prevNext(model, unit) {
-  const i = model.sequence.indexOf(unit);
+  const seq = unit.track ? model.pyUnits : model.sequence; // Python lessons have their own order
+  const i = seq.indexOf(unit);
   if (i < 0) return {};
-  return { prev: model.sequence[i - 1], next: model.sequence[i + 1] };
+  return { prev: seq[i - 1], next: seq[i + 1] };
 }
 
 export function unitPath(unit) {

@@ -67,7 +67,36 @@ function checkManifest(manifest, topics) {
       problems.push('phase ids must be 0,1,2,... in order (found ' + id + ' at position ' + index + ')');
     }
   });
+  problems.push(...checkTracks(manifest));
   return problems;
 }
 
-module.exports = { loadCurriculum, checkManifest };
+// Python tracks (the optional "tracks" list): unique ids, a folder and title each, and well-formed items.
+// A lesson that cannot run in the browser must say why; the site shows that reason to the learner.
+function checkTracks(manifest) {
+  const problems = [];
+  const ids = new Set();
+  for (const track of manifest.tracks || []) {
+    const label = 'track "' + (track.id || '?') + '"';
+    if (!track.id || ids.has(track.id)) problems.push(label + ' needs a unique id');
+    ids.add(track.id);
+    if (!track.dir || !track.title) problems.push(label + ' needs a dir and a title');
+    if (!Array.isArray(track.items) || track.items.length === 0) problems.push(label + ' needs at least one item');
+    const files = new Set();
+    for (const item of track.items || []) {
+      const file = typeof item === 'string' ? item : item && item.file;
+      if (!file || !/\.(py|md)$/.test(file)) {
+        problems.push(label + ' has an item that is not a .py or .md file: ' + JSON.stringify(item));
+        continue;
+      }
+      if (files.has(file)) problems.push(label + ' lists "' + file + '" twice');
+      files.add(file);
+      const run = typeof item === 'string' ? undefined : item.run;
+      if (run !== undefined && run !== 'browser' && run !== 'local') problems.push(label + ' item "' + file + '" has run "' + run + '" (use "browser" or "local")');
+      if (run === 'local' && !item.why) problems.push(label + ' item "' + file + '" runs locally, so it needs a "why" the site can show');
+    }
+  }
+  return problems;
+}
+
+module.exports = { loadCurriculum, checkManifest, checkTracks };
