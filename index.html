@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The visible site name is set in site/js/config.js (SITE_NAME); it replaces this title at load. -->
+  <title>Course</title>
+  <meta name="description" content="Learn JavaScript and data structures and algorithms with lessons, examples and an in-browser code runner.">
+  <meta name="theme-color" content="#f6f3f0">
+  <script>
+    // Pick the theme before first paint: saved choice, else light.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('jsdsa.theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8470f'/%3E%3Cpath d='M11 10l-6 6 6 6M21 10l6 6-6 6' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="site/css/style.css?v=20261105">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous" defer></script>
+  <script type="module" src="site/js/app.js?v=20261105"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Course navigation">
+      <div class="side-head">
+        <a class="brand" href="#/" aria-label="Home">
+          <svg class="logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="12" fill="#fff"/>
+            <path d="M16 13l-7 7 7 7M24 13l7 7-7 7M21.5 11l-3 18" fill="none" stroke="#c2260f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="site-name" class="brand-name">Course</span>
+        </a>
+        <button id="collapse-btn" class="side-collapse" type="button" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"></button>
+      </div>
+      <nav id="nav" class="nav" aria-label="Course contents"><p class="nav-loading">Loading...</p></nav>
+      <div id="overall" class="side-progress" role="img" aria-label="Overall progress">
+        <div class="sp-row"><span class="overall-label">Overall progress</span><span id="overall-text">0/0</span></div>
+        <span class="overall-track"><span id="overall-bar"></span></span>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-btn" class="sq-btn" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+        </button>
+        <div class="search" role="search">
+          <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="search-input" type="search" placeholder="Search lessons, guides, cheatsheets" autocomplete="off" spellcheck="false" aria-label="Search the course" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" disabled>
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+          <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+          <p id="search-status" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+        <span class="spacer"></span>
+        <div class="menu-wrap">
+          <button id="progress-btn" class="sq-btn" type="button" aria-label="Progress menu: export or import" aria-haspopup="true" aria-expanded="false" aria-controls="progress-menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/></svg>
+          </button>
+          <div id="progress-menu" class="popover" hidden>
+            <p class="popover-title">Your progress</p>
+            <button id="export-btn" class="menu-item" type="button">Export progress (JSON)</button>
+            <button id="import-btn" class="menu-item" type="button">Import progress...</button>
+            <button id="reset-btn" class="menu-item danger" type="button">Reset all progress</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden>
+            <p id="menu-status" class="menu-status" role="status"></p>
+            <p class="menu-note">Saved only in this browser. Export a copy to move it to another device.</p>
+          </div>
+        </div>
+        <button id="theme-btn" class="sq-btn" type="button" aria-label="Switch theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        </button>
+      </header>
+      <main id="content" class="content" tabindex="-1">
+        <div class="state-card" role="status">
+          <span class="state-ico spin" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"/></svg></span>
+          <h1>Loading the course...</h1>
+          <p>One moment.</p>
+        </div>
+        <noscript><p>This site needs JavaScript to display the course.</p></noscript>
+      </main>
+    </div>
+  </div>
+  <div id="backdrop" class="backdrop"></div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Your own practice files (created by scripts/new-practice.js)
+my-practice/
+
+# Secrets and machine-only settings (copy .env.example to .env.local)
+.env
+.env.local
+.env.*.local
+
+# Claude Code: the work-specific skills stay on this machine only. This repo is published to public
+# GitHub Pages, and the Pages workflow uploads hidden folders too. Only the generic skills below are
+# committed. To commit another skill, add a "!.claude/skills/<name>/" line after the "*" rule.
+.claude/skills/*
+!.claude/skills/commit-all/
+!.claude/skills/context-optimizer/
+.claude/settings.local.json
+.claude/worktrees/
+
+# Dependencies and build output (this project has none, but keep them out of git if you add any)
+node_modules/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

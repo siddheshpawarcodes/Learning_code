@@ -1,0 +1,49 @@
+'use strict';
+
+// Checks the real curriculum.json: counts, ordering and prerequisites.
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { loadCurriculum, checkManifest } = require('../scripts/lib/curriculum');
+
+const ROOT = path.resolve(__dirname, '..');
+const { manifest, topics } = loadCurriculum(ROOT);
+
+test('the manifest has no structural problems', () => {
+  assert.deepEqual(checkManifest(manifest, topics), []);
+});
+
+test('every topic has a unique folder and a unique key', () => {
+  assert.equal(new Set(topics.map((topic) => topic.dir)).size, topics.length);
+  assert.equal(new Set(topics.map((topic) => topic.key)).size, topics.length);
+});
+
+test('every prerequisite comes earlier in the learning order', () => {
+  const position = new Map(topics.map((topic) => [topic.key, topic.globalIndex]));
+  for (const topic of topics) {
+    for (const prerequisite of topic.prerequisites) {
+      assert.ok(position.get(prerequisite) < topic.globalIndex, topic.key + ' needs ' + prerequisite + ' first');
+    }
+  }
+});
+
+test('the required number of problems per topic is 50 and the bands cover 1-50', () => {
+  assert.equal(manifest.problemsPerTopic, 50);
+  const covered = new Set();
+  for (const band of manifest.difficultyBands) {
+    for (let n = band.from; n <= band.to; n += 1) covered.add(n);
+  }
+  assert.equal(covered.size, 50);
+});
+
+test('arrays come before the topics that rely on them, and classes come with dynamic arrays', () => {
+  const index = (key) => topics.find((topic) => topic.key === key).globalIndex;
+  assert.ok(index('arrays-basics') < index('input-and-output'));
+  assert.ok(index('arrays-basics') < index('array-traversal-and-mutation'));
+  assert.ok(index('arrays-and-dynamic-arrays') < index('linked-lists'));
+  assert.ok(index('binary-search') < index('binary-search-on-answer-space'));
+  assert.ok(index('trees-and-binary-trees') < index('breadth-first-search'));
+  assert.ok(index('graph-fundamentals') < index('depth-first-search'));
+  assert.ok(index('big-o-notation') < index('brute-force-vs-optimized'));
+});

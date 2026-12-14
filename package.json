@@ -1,0 +1,19 @@
+{
+  "name": "javascript-dsa-mastery",
+  "version": "1.0.0",
+  "description": "A self-contained learning repository that takes an absolute beginner from zero programming experience to strong JavaScript fundamentals, logic building and intermediate data structures and algorithms.",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-project.js",
+    "validate:full": "node scripts/validate-project.js --run",
+    "validate:complete": "node scripts/validate-project.js --run --require-complete",
+    "test": "node --test \"tests/*.test.js\"",
+    "docs": "node scripts/build-docs.js",
+    "practice": "node scripts/new-practice.js",
+    "topic": "node scripts/topic-info.js",
+    "duplicates": "node scripts/find-duplicates.js"
+  }
+}
