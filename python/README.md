@@ -7,7 +7,7 @@ Five tracks that sit beside the JavaScript course. Same teaching style: plain-En
 | 0. Getting started (never coded before) | [00-getting-started](00-getting-started/) | 2 | No |
 | 1. Python fundamentals | [01-python-fundamentals](01-python-fundamentals/) | 3 | No |
 | 2. DSA in Python | [02-dsa-in-python](02-dsa-in-python/) | 4 | No |
-| 3. Python for backend | [03-python-for-backend](03-python-for-backend/) | 3 (one is a full FastAPI project) | Only lesson 3 |
+| 3. Python for backend | [03-python-for-backend](03-python-for-backend/) | 7 (including two FastAPI projects and a capstone API) | Lessons 3, 6 and 7 |
 | 4. Industry skills (testing, typing, logging, CLI, Git) | [04-industry-skills](04-industry-skills/) | 4 | pytest for lesson 1 |
 
 ## How every lesson works
@@ -32,15 +32,14 @@ The DSA lessons are Python versions of ideas the JavaScript course teaches in de
 
 ## Setup
 
-You need Python 3.9 or newer (`python3 --version`); Track 0 explains installing it. Everything runs on the standard library except the testing lesson (pytest) and the FastAPI project. Use a virtual environment so nothing touches your system Python:
+You need Python 3.9 or newer (`python3 --version`); Track 0 explains installing it. Everything runs on the standard library except the testing lesson (pytest), the SQLAlchemy lesson and the two FastAPI projects. Use a virtual environment so nothing touches your system Python:
 
 ```bash
-cd python/03-python-for-backend/03_fastapi_todo_api
 python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt      # also installs pytest, which lesson 1 of Track 4 needs
-cd ../..                             # back to python/
-python3 run_all.py                   # runs every lesson and both pytest projects
+pip install -r python/03-python-for-backend/03_fastapi_todo_api/requirements.txt \
+            -r python/03-python-for-backend/07_capstone_reading_list_api/requirements-dev.txt
+python3 python/run_all.py            # runs every lesson and all three pytest projects
 ```
 
 ## Check everything at once
