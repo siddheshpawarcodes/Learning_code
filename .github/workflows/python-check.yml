@@ -14,7 +14,9 @@ permissions:
 
 jobs:
   python:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) has no prebuilt Python 3.9, and 3.9 is the oldest version
+    # these lessons promise to support.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
