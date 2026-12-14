@@ -6,6 +6,9 @@
 | 2 | [02_stacks_queues_linked_lists.py](02_stacks_queues_linked_lists.py) | Stack (`list`), queue (`deque`), monotonic stack, linked lists, LRU cache |
 | 3 | [03_trees_heaps_graphs.py](03_trees_heaps_graphs.py) | Binary trees, BST, `heapq`, BFS, DFS, islands, topological sort, Dijkstra |
 | 4 | [04_sorting_search_recursion_dp.py](04_sorting_search_recursion_dp.py) | Merge/quick sort, binary search (and on the answer), backtracking, dynamic programming, greedy |
+| 5 | [05_tries_union_find_prefix_trees_bits.py](05_tries_union_find_prefix_trees_bits.py) | Tries, union-find, prefix sums and difference arrays, Fenwick tree, segment tree, bit tricks, each tested against brute force |
+| 6 | [06_weighted_graphs_and_graph_algorithms.py](06_weighted_graphs_and_graph_algorithms.py) | Dijkstra with paths, 0-1 BFS, Bellman-Ford (negative cycles), Floyd-Warshall, Kruskal and Prim, cycles, topological order, strongly connected components, bipartite check |
+| 7 | [07_dynamic_programming_and_array_patterns.py](07_dynamic_programming_and_array_patterns.py) | Knapsack, partition, coin combinations, LCS, LIS in O(n log n), decode ways, word break, grid DP, bitmask DP (travelling salesman), interval DP, Kadane, Boyer-Moore, sliding-window maximum |
 
 Every problem is shown as a brute force first and then the optimised version, with asserts proving both agree.
 

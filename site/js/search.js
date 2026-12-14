@@ -28,6 +28,11 @@ export function buildIndex(model) {
       }
     }
   }
+  // Python lessons: the word "python" is an extra keyword so a search for it lists them.
+  for (const track of model.tracks || []) {
+    add(track.readme, 'Python: ' + track.title, 'Python · Track overview', 'phase', 'python ' + track.why, -1);
+    for (const item of track.items) add(item.path, item.title, 'Python · ' + track.title, 'lesson', 'python py ' + item.why, 1);
+  }
   for (const c of CHEATSHEETS) add(c.path, c.title, 'Cheatsheet', 'cheatsheet', '', 1);
   for (const a of model.assessments) add(a.path, a.title, 'Assessment', 'assessment', '', 0);
   return out;

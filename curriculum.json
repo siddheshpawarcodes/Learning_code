@@ -409,6 +409,18 @@
         {
           "file": "04_sorting_search_recursion_dp.py",
           "title": "Sorting, search, recursion and DP"
+        },
+        {
+          "file": "05_tries_union_find_prefix_trees_bits.py",
+          "title": "Tries, union-find, trees and bits"
+        },
+        {
+          "file": "06_weighted_graphs_and_graph_algorithms.py",
+          "title": "Weighted graphs and graph algorithms"
+        },
+        {
+          "file": "07_dynamic_programming_and_array_patterns.py",
+          "title": "Dynamic programming and array patterns"
         }
       ]
     },
@@ -481,6 +493,34 @@
         {
           "file": "04_git_and_team_workflow.md",
           "title": "Git and team workflow"
+        }
+      ]
+    },
+    {
+      "id": "py5",
+      "dir": "python/05-python-in-depth",
+      "title": "Python in depth",
+      "why": "Decorators, generators, the object model, profiling and how real projects are laid out.",
+      "items": [
+        {
+          "file": "01_functions_closures_decorators.py",
+          "title": "Functions, closures and decorators"
+        },
+        {
+          "file": "02_iterators_generators_itertools.py",
+          "title": "Iterators, generators and itertools"
+        },
+        {
+          "file": "03_objects_dunder_methods_context_managers.py",
+          "title": "Objects, dunder methods and context managers"
+        },
+        {
+          "file": "04_performance_profiling_and_memory.py",
+          "title": "Performance, profiling and memory"
+        },
+        {
+          "file": "05_modules_packages_and_project_layout.py",
+          "title": "Modules, packages and project layout"
         }
       ]
     }

@@ -1,14 +1,15 @@
 # Python tracks
 
-Five tracks that sit beside the JavaScript course. Same teaching style: plain-English explanation first, then code you can run, then exercises.
+Six tracks that sit beside the JavaScript course. Same teaching style: plain-English explanation first, then code you can run, then exercises.
 
 | Track | Folder | Lessons | Needs `pip install`? |
 |---|---|---|---|
 | 0. Getting started (never coded before) | [00-getting-started](00-getting-started/) | 2 | No |
 | 1. Python fundamentals | [01-python-fundamentals](01-python-fundamentals/) | 3 | No |
-| 2. DSA in Python | [02-dsa-in-python](02-dsa-in-python/) | 4 | No |
+| 2. DSA in Python | [02-dsa-in-python](02-dsa-in-python/) | 7 | No |
 | 3. Python for backend | [03-python-for-backend](03-python-for-backend/) | 7 (including two FastAPI projects and a capstone API) | Lessons 3, 6 and 7 |
 | 4. Industry skills (testing, typing, logging, CLI, Git) | [04-industry-skills](04-industry-skills/) | 4 | pytest for lesson 1 |
+| 5. Python in depth (decorators, generators, the object model, profiling, packages) | [05-python-in-depth](05-python-in-depth/) | 5 | No |
 
 ## How every lesson works
 
@@ -24,6 +25,7 @@ Read a function, predict what each `assert` checks, then change a value and watc
 
 1. **Never coded before?** Start with **Track 0**. Already comfortable reading code? Skip to Track 1.
 2. **Fundamentals** (all 3 lessons).
+2b. **Python in depth** (lessons 1 and 2 make everything after them easier to read).
 3. **Industry skills, lessons 1 and 2** (testing and typing). Start testing your own code early, so the habit is already there when the code gets bigger.
 4. **DSA in Python** and **Python for backend**, in either order. DSA lesson 1 only needs fundamentals 1 and 2.
 5. **Industry skills, lessons 3 and 4** (logging/CLI and Git) any time. Git is worth learning on day one.
