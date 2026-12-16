@@ -1,9 +1,9 @@
 // Client-side search over the course navigation model (no server, no network).
 // The index is built once from the model: topic titles and scope text, phase titles,
 // guides, cheatsheets and assessments.
-import { GUIDES, CHEATSHEETS } from './curriculum.js?v=20261216';
-import { routeFor } from './markdown.js?v=20261216';
-import { iconSvg } from './icons.js?v=20261216';
+import { GUIDES, CHEATSHEETS } from './curriculum.js?v=20261217';
+import { routeFor } from './markdown.js?v=20261217';
+import { iconSvg } from './icons.js?v=20261217';
 
 const MAX_RESULTS = 8;
 

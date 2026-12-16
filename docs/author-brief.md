@@ -1,4 +1,4 @@
-# Author brief: write ONE topic of the JavaScript & DSA Mastery repository
+# Author brief: write ONE topic of the CommitAndCry repository
 
 > This is the instruction used for every topic written so far. Give it, plus the topic key, to whoever (or whatever) writes the next topic.
 

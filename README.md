@@ -1,4 +1,4 @@
-# JavaScript & DSA Mastery
+# CommitAndCry
 
 A complete, self-contained course that takes you from **never having written a line of code** to confident JavaScript, strong logical thinking, and intermediate data structures and algorithms (DSA).
 

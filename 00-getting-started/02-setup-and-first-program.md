@@ -67,9 +67,9 @@ You should see something like `v22.14.0` (the numbers will differ, but the first
 
 ## 3. Your project folder
 
-1. In VS Code, choose *File* then *Open Folder* and open the `javascript-dsa-mastery` folder.
+1. In VS Code, choose *File* then *Open Folder* and open the `CommitAndCry` folder.
 2. In the left panel (the *Explorer*) you will see the course files. Open `00-getting-started/hello.js`.
-3. Open the built-in terminal. Type `pwd` and check that the path ends with `javascript-dsa-mastery`. All the commands in this course are run from this folder.
+3. Open the built-in terminal. Type `pwd` and check that the path ends with `CommitAndCry`. All the commands in this course are run from this folder.
 
 ## 4. Your first program
 
@@ -141,14 +141,14 @@ node 00-getting-started/first-program.js
 Its instructions, and what they print:
 
 ```js
-console.log('Welcome to JavaScript & DSA Mastery!');
+console.log('Welcome to CommitAndCry!');
 console.log('2 + 3 =', 2 + 3);
 console.log('Ten divided by four is', 10 / 4);
 console.log('Text can be joined: ' + 'Java' + 'Script');
 ```
 
 ```output
-Welcome to JavaScript & DSA Mastery!
+Welcome to CommitAndCry!
 2 + 3 = 5
 Ten divided by four is 2.5
 Text can be joined: JavaScript
@@ -251,12 +251,12 @@ The exact wording and extra lines differ between Node.js versions, but the shape
 
 ### Guided exercise 1: Check your tools
 
-Run `node --version`, then `pwd`, then `ls`. Write down what each prints. Is the Node.js version 22 or higher? Does `pwd` end with `javascript-dsa-mastery`? Do you see the course folders in the `ls` list?
+Run `node --version`, then `pwd`, then `ls`. Write down what each prints. Is the Node.js version 22 or higher? Does `pwd` end with `CommitAndCry`? Do you see the course folders in the `ls` list?
 
 <details>
 <summary>Check your answer</summary>
 
-`node --version` prints a version such as `v22.14.0` (22 or higher). `pwd` prints the full path to your project folder, ending in `javascript-dsa-mastery`. `ls` shows items like `00-getting-started`, `01-javascript-fundamentals`, `README.md`, `scripts`. If any of these is wrong, fix it before going further: the whole course depends on them.
+`node --version` prints a version such as `v22.14.0` (22 or higher). `pwd` prints the full path to your project folder, ending in `CommitAndCry`. `ls` shows items like `00-getting-started`, `01-javascript-fundamentals`, `README.md`, `scripts`. If any of these is wrong, fix it before going further: the whole course depends on them.
 
 </details>
 
