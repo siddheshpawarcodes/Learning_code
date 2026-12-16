@@ -620,6 +620,11 @@
           "file": "08_binary_search_trees.py",
           "title": "Binary search trees: 50 problems",
           "for": "05-data-structures/08-binary-search-trees"
+        },
+        {
+          "file": "09_heaps_and_priority_queues.py",
+          "title": "Heaps and priority queues: 50 problems",
+          "for": "05-data-structures/09-heaps-and-priority-queues"
         }
       ]
     }
