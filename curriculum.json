@@ -640,6 +640,11 @@
           "file": "01_arrays_and_dynamic_arrays.py",
           "title": "Arrays and dynamic arrays: 50 problems",
           "for": "05-data-structures/01-arrays-and-dynamic-arrays"
+        },
+        {
+          "file": "02_strings_as_data_structures.py",
+          "title": "Strings as data structures: 50 problems",
+          "for": "05-data-structures/02-strings-as-data-structures"
         }
       ]
     }

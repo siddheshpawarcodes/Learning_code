@@ -29,6 +29,7 @@ Names follow one rule: `reverseWithStack` in the problem is `reverse_with_stack`
 | 10 | Graph fundamentals | [50 problems](../../05-data-structures/10-graph-fundamentals/problems.md) | [10_graph_fundamentals.py](10_graph_fundamentals.py) |
 | 11 | Choosing data structures | [50 problems](../../05-data-structures/11-choosing-data-structures/problems.md) | [11_choosing_data_structures.py](11_choosing_data_structures.py) |
 | 01 | Arrays and dynamic arrays | [50 problems](../../05-data-structures/01-arrays-and-dynamic-arrays/problems.md) | [01_arrays_and_dynamic_arrays.py](01_arrays_and_dynamic_arrays.py) |
+| 02 | Strings as data structures | [50 problems](../../05-data-structures/02-strings-as-data-structures/problems.md) | [02_strings_as_data_structures.py](02_strings_as_data_structures.py) |
 
 More topics are added one at a time, in the order of the course.
 
