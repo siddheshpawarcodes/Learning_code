@@ -23,3 +23,4 @@ built-in you would normally use.
 | # | Topic | Problems | Python solutions |
 |---|---|---|---|
 | 1 | Linear search | [50 problems](../../06-searching-and-sorting/01-linear-search/problems.md) | [01_linear_search.py](01_linear_search.py) |
+| 2 | Binary search | [50 problems](../../06-searching-and-sorting/02-binary-search/problems.md) | [02_binary_search.py](02_binary_search.py) |

@@ -663,6 +663,11 @@
           "file": "01_linear_search.py",
           "title": "Linear search: 50 problems",
           "for": "06-searching-and-sorting/01-linear-search"
+        },
+        {
+          "file": "02_binary_search.py",
+          "title": "Binary search: 50 problems",
+          "for": "06-searching-and-sorting/02-binary-search"
         }
       ]
     }
