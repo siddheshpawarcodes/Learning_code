@@ -1,6 +1,6 @@
 // Markdown -> DOM: rendering, link rewriting, heading ids, task-list checkboxes, code blocks.
-import * as store from './store.js?v=20261214';
-import { decorateCode } from './runner.js?v=20261214';
+import * as store from './store.js?v=20261216';
+import { decorateCode } from './runner.js?v=20261216';
 
 export function slugify(text) {
   return text

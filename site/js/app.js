@@ -1,11 +1,11 @@
 // App shell: sidebar, hash router, home dashboard, topic pages, progress UI, menu.
-import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261214';
-import * as store from './store.js?v=20261214';
-import { loadModel, unitForPath, prevNext, unitPath, GUIDES, CHEATSHEETS } from './curriculum.js?v=20261214';
-import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261214';
-import { decorateCode } from './runner.js?v=20261214';
-import { icon } from './icons.js?v=20261214';
-import { setupSearch } from './search.js?v=20261214';
+import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261216';
+import * as store from './store.js?v=20261216';
+import { loadModel, unitForPath, prevNext, unitPath, GUIDES, CHEATSHEETS } from './curriculum.js?v=20261216';
+import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261216';
+import { decorateCode } from './runner.js?v=20261216';
+import { icon } from './icons.js?v=20261216';
+import { setupSearch } from './search.js?v=20261216';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 

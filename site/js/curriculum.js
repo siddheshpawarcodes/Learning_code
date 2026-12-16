@@ -12,6 +12,7 @@ export const GUIDES = [
   { path: 'START-HERE.md', title: 'Start here' },
   { path: 'STUDY-PLAN.md', title: 'Study plan' },
   { path: 'LEARNING-ROADMAP.md', title: 'Learning roadmap' },
+  { path: 'python/STUDY-PLAN.md', title: 'Python study plan' },
   { path: 'README.md', title: 'Course overview' },
 ];
 

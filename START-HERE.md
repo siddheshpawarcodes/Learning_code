@@ -20,7 +20,7 @@ It teaches each of those, one small step at a time.
 | A computer (macOS, Windows or Linux) | |
 | Node.js 22 or newer | [Phase 0, lesson 2](00-getting-started/02-setup-and-first-program.md) |
 | A code editor (VS Code is recommended) | [Phase 0, lesson 2](00-getting-started/02-setup-and-first-program.md) |
-| 1-2 hours a day, most days | [STUDY-PLAN.md](STUDY-PLAN.md) |
+| 1-2 hours a day, most days | [STUDY-PLAN.md](STUDY-PLAN.md) (for the Python tracks: [python/STUDY-PLAN.md](python/STUDY-PLAN.md)) |
 | Patience with yourself | Everyone is confused at first. That is the normal start, not a sign you are failing |
 
 ## Step 1: Do Phase 0

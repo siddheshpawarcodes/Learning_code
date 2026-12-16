@@ -24,6 +24,8 @@ Read a function, predict what each `assert` checks, then change a value and watc
 
 ## Suggested order
 
+Want a schedule? The [Python study plan](STUDY-PLAN.md) lays the tracks out week by week (1-2 hours a day), with a checkpoint for each phase and shorter routes for a backend job or interview preparation. The list below is the same order in short.
+
 1. **Never coded before?** Start with **Track 0**. Already comfortable reading code? Skip to Track 1.
 2. **Fundamentals** (all 3 lessons).
 2b. **Python in depth** (lessons 1 and 2 make everything after them easier to read).
