@@ -22,17 +22,18 @@ Done so far: 19 topics = 950 problems. Remaining: 60 topics (46 of them outside 
 
 ## Git state (important)
 
-- Branch `main`. Last commit on `origin` when this was written: `e5b06e4`. Everything after it is **local and unpushed** (25 commits including the one that adds this file). The remote is `https://github.com/siddheshpawarcodes/CommitAndCry`; the live site is `https://siddheshpawarcodes.github.io/CommitAndCry/`.
+- Branch `main`. **Pushed on 2026-12-16:** `origin/main` is at `13a8166` (all the work up to and including the first version of this hand-off). Anything committed after that is local until the owner pushes: check `git status -sb`. The remote is `https://github.com/siddheshpawarcodes/CommitAndCry`; the live site is `https://siddheshpawarcodes.github.io/CommitAndCry/`.
 - **The owner pushes, not the assistant.** The owner enters their own GitHub user and token in their own Terminal (`git push` in the project folder). An assistant must not read, use, print or store the token and must not push. It only commits locally.
 - Commit with the local git identity (the GitHub noreply address, never a work address). End the message with a `Co-Authored-By:` line for the assistant. One commit per topic: `Add Python solutions for the <Topic> problems`.
-- After the owner says "Pushed": check `git ls-remote origin HEAD`, the Actions runs for that commit (`python-check` on Python 3.9 and 3.12, and `deploy`), and the live pages. The earlier deploy of `e5b06e4` failed once with a transient "No artifacts named github-pages" error: check whether it was re-run.
+- After the owner says "Pushed": check `git ls-remote origin HEAD`, the Actions runs for that commit (`python-check` on Python 3.9 and 3.12, and `deploy`), and the live pages. (The earlier deploy of `e5b06e4` that failed once with a transient "No artifacts named github-pages" error was re-run and passed.)
 
-## Not verified yet (do not claim these)
+## Verified, and not verified yet
 
-- CI and the live site for any of the unpushed commits, including Python 3.12 for the new files.
-- Whether the Run button works on the new solutions pages in the browser (my last browser attempt timed out before giving an answer; the files all pass under system Python 3.9, and 55 of the 61 Python files are marked runnable in the browser). Click Run on one of the larger files (for example `07_counting_sort.py`, which has 100,000-element checks) to confirm it finishes inside the 15 second limit.
-- The capstone Dockerfile (Docker was not available), and a real Alembic migration (still open).
-- Paused: the "Real-world JavaScript" tracks. Their guide `javascript/README.md` does not exist, so its sidebar entry was removed from `JS_GUIDES` in `site/js/curriculum.js` (re-add it when the file exists).
+Verified after the 2026-12-16 push (commit `13a8166`, public Actions API and the live site): `Python lessons` passed on Python 3.9 and 3.12; the deploy (validate and deploy jobs) passed; the live site serves `curriculum.json` with 9 tracks and 61 items, the new solution files, cache-bust string `20261222`, and no `javascript/README.md` guide entry; the **Run button works on the live site** for `07_counting_sort.py` (about 100 ms) and `08_sorting_based_problem_solving.py` (about 60 ms), both printing `OK`. The other new solution files were not each run in the browser, but CI runs all of them natively on 3.9 and 3.12.
+
+Not verified (do not claim these): the capstone Dockerfile (Docker was not available), and a real Alembic migration (still open).
+
+Paused: the "Real-world JavaScript" tracks. Their guide `javascript/README.md` does not exist, so its sidebar entry was removed from `JS_GUIDES` in `site/js/curriculum.js` (re-add it when the file exists).
 
 ## Per-topic workflow
 
