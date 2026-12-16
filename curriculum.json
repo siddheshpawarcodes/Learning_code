@@ -605,6 +605,11 @@
           "file": "05_queues_and_deques.py",
           "title": "Queues and deques: 50 problems",
           "for": "05-data-structures/05-queues-and-deques"
+        },
+        {
+          "file": "06_hash_tables_and_sets.py",
+          "title": "Hash tables and sets: 50 problems",
+          "for": "05-data-structures/06-hash-tables-and-sets"
         }
       ]
     }
