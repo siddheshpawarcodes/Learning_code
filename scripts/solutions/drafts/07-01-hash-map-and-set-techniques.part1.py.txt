@@ -1,0 +1,460 @@
+"""
+PYTHON SOLUTIONS: Hash Map and Set Techniques (all 50 practice problems)
+
+JavaScript course, Phase 7, topic 1. The problems are in 07-problem-solving-patterns/01-hash-map-and-set-techniques/problems.md.
+
+Solve them in JavaScript or in Python, your choice: the ideas are identical. Try each problem yourself FIRST.
+Then come here to compare. Every solution has the approach in a line or two, the code, and `assert` lines copied
+from the problem's own examples, so the whole file checks itself and prints OK last.
+
+Names: camelCase in the problem becomes snake_case here (firstRepeatedTicket -> first_repeated_ticket). undefined -> None, null -> None,
+arrays -> lists, objects -> dicts (data keys stay as written), Set -> set, Map -> dict (a dict keeps the order in which keys were first added, just like a Map),
+`Math.floor(a / b)` -> `a // b`. A JavaScript object used as a counter is a dict too; `dict.get(key, 0)` is the Python way to say "the count so far, or 0".
+
+The idea of this whole topic: a set or a dict answers "have I seen this?" or "what do I know about this?" in ONE step, so a loop inside a loop (n * n steps) becomes one loop (n steps).
+Python's `set` and `dict` are hash tables: `x in seen` is that one step. Keys must be hashable: numbers, strings and tuples are, lists are not (use a tuple for a pair key).
+"""
+
+import math
+
+
+# ---- 01 First repeated ticket number ---------------------------------------------------------------------
+# Approach: scan left to right and keep a SET of the tickets seen so far. A ticket that is already in the set is a repeat: return it at once (the earliest position at which an already-seen number appears again). Checking every earlier ticket for each new one would be a loop inside a loop; the set answers in one step. None when nothing repeats.
+def first_repeated_ticket(tickets):
+    seen = set()
+    for ticket in tickets:
+        if ticket in seen:
+            return ticket
+        seen.add(ticket)
+    return None
+
+
+assert first_repeated_ticket([4, 9, 2, 9, 4]) == 9 and first_repeated_ticket([1, 2, 3]) is None and first_repeated_ticket([]) is None and first_repeated_ticket([7, 7, 7]) == 7 and first_repeated_ticket([1, 2, 1, 2]) == 1
+
+
+# ---- 02 Gift card pair exists ----------------------------------------------------------------------------
+# Approach: for each price the partner it needs is balance - price. Ask a set of EARLIER prices whether that partner is there, and only then add the current price, so an item is never paired with itself ([5] cannot make 10, but [5, 5] can).
+def gift_card_pair_exists(prices, balance):
+    earlier = set()
+    for price in prices:
+        if balance - price in earlier:
+            return True
+        earlier.add(price)
+    return False
+
+
+assert gift_card_pair_exists([14, 3, 9, 6], 15) is True and gift_card_pair_exists([5], 10) is False and gift_card_pair_exists([5, 5], 10) is True and gift_card_pair_exists([], 0) is False and gift_card_pair_exists([0, 0], 0) is True
+
+
+# ---- 03 Positions of the matching pair -------------------------------------------------------------------
+# Approach: the numbers are not sorted and the POSITIONS matter, so the notebook is a dict from value to position. For each number look the complement (target - value) up FIRST, then store the current value: the answer is [position of the complement, current position], so first < second. None when no pair exists.
+def positions_of_matching_pair(numbers, target):
+    position_of = {}
+    for index, value in enumerate(numbers):
+        complement = target - value
+        if complement in position_of:
+            return [position_of[complement], index]
+        position_of[value] = index
+    return None
+
+
+assert positions_of_matching_pair([2, 7, 11, 15], 9) == [0, 1] and positions_of_matching_pair([8, -3, 5, 1], 2) == [1, 2] and positions_of_matching_pair([4], 8) is None and positions_of_matching_pair([], 3) is None and positions_of_matching_pair([3, 3], 6) == [0, 1]
+
+
+# ---- 04 Previous occurrence gaps -------------------------------------------------------------------------
+# Approach: remember in a dict the LAST position where each value was seen. For every position the gap is index - last position (or -1 for a first sighting), and the dict is updated every time the value appears again, so the gap is always to the previous occurrence, not the first.
+def previous_occurrence_gaps(items):
+    last_seen = {}
+    gaps = []
+    for index, item in enumerate(items):
+        gaps.append(index - last_seen[item] if item in last_seen else -1)
+        last_seen[item] = index
+    return gaps
+
+
+assert previous_occurrence_gaps([5, 1, 5, 5, 1]) == [-1, -1, 2, 1, 3] and previous_occurrence_gaps(["a", "b", "c"]) == [-1, -1, -1] and previous_occurrence_gaps([]) == [] and previous_occurrence_gaps([0, 0]) == [-1, 1]
+
+
+# ---- 05 Largest value with its negative -------------------------------------------------------------------
+# Approach: put every number in a set, then test each POSITIVE number x by asking whether -x is in the set. Keep the largest x that passes, 0 when none does (zero is not positive, so it never counts).
+def largest_with_negative(numbers):
+    present = set(numbers)
+    largest = 0
+    for number in numbers:
+        if number > largest and -number in present:
+            largest = number
+    return largest
+
+
+assert largest_with_negative([3, -2, -3, 2, 7, 1]) == 3 and largest_with_negative([1, 2, 3]) == 0 and largest_with_negative([-5, 5, 5]) == 5 and largest_with_negative([]) == 0 and largest_with_negative([0]) == 0
+
+
+# ---- 06 Word chain referee --------------------------------------------------------------------------------
+# Approach: a set of used words answers rule two ("no word twice") instantly, and the previous word answers rule one (a word must start with the last letter of the previous one). Walk the words once and return the position of the first word that breaks a rule, or -1. The first word can never break the chaining rule and can never be a repeat.
+def referee_word_chain(words):
+    used = set()
+    for index, word in enumerate(words):
+        if index > 0 and word[0] != words[index - 1][-1]:
+            return index
+        if word in used:
+            return index
+        used.add(word)
+    return -1
+
+
+assert referee_word_chain(["apple", "egg", "giraffe", "egg"]) == 3 and referee_word_chain(["dog", "cat"]) == 1 and referee_word_chain(["cat", "tiger", "rat"]) == -1 and referee_word_chain([]) == -1 and referee_word_chain(["aa", "aa"]) == 1
+
+
+# ---- 07 Group numbers by digit sum -------------------------------------------------------------------------
+# Approach: the digit sum is the CANONICAL KEY: numbers with the same key belong together. Compute it for every number (add the digits of its text, 0 for 0) and append the number to the list stored under that key in a dict, creating the list on first use (setdefault). A dict remembers the order in which each key first occurred, and each list keeps the original order.
+def digit_sum(number):
+    total = 0
+    while number > 0:
+        total += number % 10
+        number //= 10
+    return total
+
+
+def group_by_digit_sum(numbers):
+    groups = {}
+    for number in numbers:
+        groups.setdefault(digit_sum(number), []).append(number)
+    return groups
+
+
+assert list(group_by_digit_sum([12, 21, 30, 7, 103]).items()) == [(3, [12, 21, 30]), (7, [7]), (4, [103])] and list(group_by_digit_sum([]).items()) == [] and group_by_digit_sum([0, 10, 1]) == {0: [0], 1: [10, 1]}
+
+
+# ---- 08 Word shape key ---------------------------------------------------------------------------------------
+# Approach: number each distinct letter by order of first appearance (0, 1, 2, ...) and join the numbers with commas: 'egg' and 'add' both give '0,1,1', 'abab' gives '0,1,0,1'. Two words have the same shape exactly when their keys are equal. Letters are compared exactly (case matters); an empty word gives ''.
+def word_shape_key(word):
+    number_of = {}
+    numbers = []
+    for letter in word:
+        if letter not in number_of:
+            number_of[letter] = len(number_of)
+        numbers.append(str(number_of[letter]))
+    return ",".join(numbers)
+
+
+assert word_shape_key("egg") == "0,1,1" and word_shape_key("add") == "0,1,1" and word_shape_key("abab") == "0,1,0,1" and word_shape_key("") == "" and word_shape_key("aA") == "0,1"
+
+
+# ---- 09 Same shape words ------------------------------------------------------------------------------------
+# Approach: a replacement is valid when every letter of the first word always maps to the SAME letter of the second AND no two different letters map to the same one: that is a mapping check in BOTH directions, so keep two dicts. Different lengths are never the same shape.
+def have_same_shape_words(first, second):
+    if len(first) != len(second):
+        return False
+    forward = {}
+    backward = {}
+    for index in range(len(first)):
+        a = first[index]
+        b = second[index]
+        if a in forward and forward[a] != b:
+            return False
+        if b in backward and backward[b] != a:
+            return False
+        forward[a] = b
+        backward[b] = a
+    return True
+
+
+assert have_same_shape_words("egg", "add") is True and have_same_shape_words("foo", "bar") is False and have_same_shape_words("ab", "cc") is False and have_same_shape_words("", "") is True and have_same_shape_words("ab", "abc") is False and have_same_shape_words("aa", "ab") is False
+
+
+# ---- 10 Playlist overlap score ---------------------------------------------------------------------------
+# Approach: turn each playlist into a set (a repeated song counts once), count the songs in BOTH (the intersection), and divide by the number of distinct songs in either list. You do not have to build the union: its size is size_of_first + size_of_second - size_of_both. Two empty lists give 0.
+def playlist_overlap_score(first, second):
+    first_set = set(first)
+    second_set = set(second)
+    shared = 0
+    for song in first_set:
+        if song in second_set:
+            shared += 1
+    union_size = len(first_set) + len(second_set) - shared
+    if union_size == 0:
+        return 0
+    return shared / union_size
+
+
+assert playlist_overlap_score([1, 2, 3, 3], [2, 3, 4]) == 0.5 and playlist_overlap_score([5, 5], [5]) == 1 and playlist_overlap_score([], []) == 0 and playlist_overlap_score([1], [2]) == 0
+
+
+# ---- 11 Fix the self-pairing bug ---------------------------------------------------------------------------
+# Approach: the bug is the ORDER of the lines inside the loop: the current value was stored BEFORE the complement was looked up, so an entry could find itself ([3, 4] and target 6 gave [0, 0]). Fix: look the complement up first, then store the current value. Then only EARLIER entries can be found.
+def pair_positions_no_self(numbers, target):
+    position_of = {}
+    for index, value in enumerate(numbers):
+        complement = target - value
+        if complement in position_of:
+            return [position_of[complement], index]
+        position_of[value] = index  # fixed: store AFTER the look-up
+    return None
+
+
+assert pair_positions_no_self([3, 4], 6) is None and pair_positions_no_self([3, 3], 6) == [0, 1] and pair_positions_no_self([1, 5, 9], 14) == [1, 2] and pair_positions_no_self([], 0) is None
+
+
+# ---- 12 Fix the falsy index ---------------------------------------------------------------------------------
+# Approach: the JavaScript bug asked "is the stored position truthy?", and the position 0 is falsy, so a repeat whose earlier position was 0 was missed (shortestRepeatGap([7, 1, 7]) returned -1). The condition must ask whether the item is IN the map. Python has the same trap (`if last_seen.get(item):` would miss position 0): use `item in last_seen`. Keep the smallest gap, -1 when nothing repeats.
+def shortest_repeat_gap(items):
+    last_seen = {}
+    best = -1
+    for index, item in enumerate(items):
+        if item in last_seen:  # fixed: not "if last_seen.get(item):"
+            gap = index - last_seen[item]
+            if best == -1 or gap < best:
+                best = gap
+        last_seen[item] = index
+    return best
+
+
+assert shortest_repeat_gap([7, 1, 7]) == 2 and shortest_repeat_gap([1, 2, 3, 1, 2]) == 3 and shortest_repeat_gap([]) == -1 and shortest_repeat_gap([4, 4]) == 1 and shortest_repeat_gap([1, 2, 3]) == -1
+
+
+# ---- 13 Fix the colliding keys ---------------------------------------------------------------------------------
+# Approach: gluing the room and the hour into one text key lets different bookings collide: [1, 11] and [11, 1] both become '111'. A key must be unique per booking: use a separator that cannot appear in the numbers ('1,11' and '11,1' differ), or in Python simply the pair itself as a TUPLE (room, hour), which is hashable and compares part by part.
+def first_double_booking(bookings):
+    seen = set()
+    for index, booking in enumerate(bookings):
+        key = (booking[0], booking[1])  # fixed: was str(room) + str(hour)
+        if key in seen:
+            return index
+        seen.add(key)
+    return -1
+
+
+assert first_double_booking([[1, 11], [11, 1]]) == -1 and first_double_booking([[2, 9], [3, 9], [2, 9]]) == 2 and first_double_booking([]) == -1 and first_double_booking([[1, 1], [1, 1]]) == 1
+
+
+# ---- 14 Two readings exactly k apart ---------------------------------------------------------------------
+# Approach: for a reading x there are two partners, x + k and x - k, one on each side. Ask a set of EARLIER readings about both, then add x. With k = 0 both partners are x itself, so the answer is true only when the same value appears at two positions ([4] with k = 0 is false: the single entry is not earlier than itself).
+def has_readings_k_apart(readings, k):
+    earlier = set()
+    for reading in readings:
+        if reading + k in earlier or reading - k in earlier:
+            return True
+        earlier.add(reading)
+    return False
+
+
+assert has_readings_k_apart([10, 3, 7], 4) is True and has_readings_k_apart([1, 5, 9], 3) is False and has_readings_k_apart([4, 4], 0) is True and has_readings_k_apart([4], 0) is False and has_readings_k_apart([], 2) is False
+
+
+# ---- 15 Two numbers that multiply to a target ---------------------------------------------------------------
+# Approach: for a non-zero entry x the partner is target / x, which must be a WHOLE number that is among the earlier entries: check target % x == 0 first, then look up target // x. Dividing by zero is not allowed, so zero needs its own rule: 0 * anything is 0, so a zero helps only when the target is 0, and then it pairs with ANY earlier entry. A non-zero x with target 0 needs an earlier 0, which the normal rule finds (0 // x is 0).
+def has_product_pair(numbers, target):
+    earlier = set()
+    for index, x in enumerate(numbers):
+        if x == 0:
+            if target == 0 and index > 0:
+                return True
+        elif target % x == 0 and target // x in earlier:
+            return True
+        earlier.add(x)
+    return False
+
+
+assert has_product_pair([2, 5, 3, 7], 15) is True and has_product_pair([4, 6], 10) is False and has_product_pair([0, 4], 0) is True and has_product_pair([0], 0) is False and has_product_pair([-2, 3], -6) is True and has_product_pair([3, 3], 9) is True and has_product_pair([3], 9) is False and has_product_pair([5, 0], 0) is True
+
+
+# ---- 16 In at least two of three lists ------------------------------------------------------------------------
+# Approach: a number repeated inside ONE list must count once for that list, so turn each list into a set first. Then count in a dict in how many of the three sets each value is, keep the values with a count of at least 2, and sort them.
+def in_at_least_two_lists(first, second, third):
+    lists_holding = {}
+    for numbers in (first, second, third):
+        for value in set(numbers):
+            lists_holding[value] = lists_holding.get(value, 0) + 1
+    return sorted(value for value, count in lists_holding.items() if count >= 2)
+
+
+assert in_at_least_two_lists([1, 1, 3], [3, 4], [1, 5]) == [1, 3] and in_at_least_two_lists([1], [2], [3]) == [] and in_at_least_two_lists([2, 2], [2], [2]) == [2] and in_at_least_two_lists([], [], []) == [] and in_at_least_two_lists([5, 5, 5], [], []) == []
+
+
+# ---- 17 Map each position to its twin -------------------------------------------------------------------------
+# Approach: first build a dict from each value to the list of ALL positions where it occurs (one pass), then answer for every position: the positions of its value except its own, already in increasing order. An item that occurs once gets an empty list.
+def twin_positions(items):
+    positions_of = {}
+    for index, item in enumerate(items):
+        positions_of.setdefault(item, []).append(index)
+    return [[position for position in positions_of[item] if position != index] for index, item in enumerate(items)]
+
+
+assert twin_positions([5, 1, 5, 5]) == [[2, 3], [], [0, 3], [0, 2]] and twin_positions(["a", "b"]) == [[], []] and twin_positions([]) == []
+
+
+# ---- 18 Group equivalent fractions -------------------------------------------------------------------------------
+# Approach: two fractions are equivalent when they have the same value, so the canonical key is the fraction in LOWEST TERMS: divide both parts by their greatest common divisor (math.gcd). The pair (numerator, denominator) is the key (a tuple, because lists cannot be dict keys). A dict from key to a list of the original pairs gives the groups in order of first appearance; each fraction is kept as it was given.
+def group_equivalent_fractions(fractions):
+    groups = {}
+    for fraction in fractions:
+        divisor = math.gcd(fraction[0], fraction[1])
+        key = (fraction[0] // divisor, fraction[1] // divisor)
+        groups.setdefault(key, []).append(fraction)
+    return list(groups.values())
+
+
+assert group_equivalent_fractions([[1, 2], [2, 4], [1, 3], [3, 6], [2, 6]]) == [[[1, 2], [2, 4], [3, 6]], [[1, 3], [2, 6]]] and group_equivalent_fractions([[5, 5], [1, 1]]) == [[[5, 5], [1, 1]]] and group_equivalent_fractions([]) == []
+
+
+# ---- 19 Trace the lookups ---------------------------------------------------------------------------------------
+# Approach: walk the list once with a dict from value to position, like Problem 03, and write one text line for every number visited: '<value>: need <partner>, not found' or, when the partner is already stored, '<value>: need <partner>, found at <position>' and then STOP. The look-up comes before the store, so the lines let a beginner watch a complement search.
+def trace_complement_search(numbers, target):
+    position_of = {}
+    lines = []
+    for index, value in enumerate(numbers):
+        partner = target - value
+        if partner in position_of:
+            lines.append(str(value) + ": need " + str(partner) + ", found at " + str(position_of[partner]))
+            break
+        lines.append(str(value) + ": need " + str(partner) + ", not found")
+        position_of[value] = index
+    return lines
+
+
+assert trace_complement_search([1, 6, 4, 5], 9) == ["1: need 8, not found", "6: need 3, not found", "4: need 5, not found", "5: need 4, found at 2"] and trace_complement_search([1, 2], 10) == ["1: need 9, not found", "2: need 8, not found"] and trace_complement_search([], 5) == []
+
+
+# ---- 20 Wrap a function in a cache ----------------------------------------------------------------------------
+# Approach: keep a dict from input to answer and a counter. get(input) asks the dict with `in` (NOT with "is the stored answer truthy": 0, None and '' are real answers that must be remembered too); only on a miss does it call compute, store the answer and count the call. compute_count() returns that counter. In JavaScript the function returns { get, computeCount }; in Python a small class holds the same two methods (the dict and the counter get names that are not method names).
+class CountingCache:
+    def __init__(self, compute):
+        self.compute = compute
+        self.answers = {}
+        self.calls = 0
+
+    def get(self, input_value):
+        if input_value not in self.answers:
+            self.answers[input_value] = self.compute(input_value)
+            self.calls += 1
+        return self.answers[input_value]
+
+    def compute_count(self):
+        return self.calls
+
+
+def make_counting_cache(compute):
+    return CountingCache(compute)
+
+
+cache = make_counting_cache(lambda n: n * n)
+cache.get(0)
+cache.get(0)
+cache.get(5)
+cache.get(5)
+assert cache.compute_count() == 2 and cache.get(5) == 25 and cache.compute_count() == 2
+none_cache = make_counting_cache(lambda n: None)
+assert none_cache.get("x") is None and none_cache.get("x") is None and none_cache.compute_count() == 1
+
+
+# ---- 21 Count pairs with a target sum ---------------------------------------------------------------------------
+# Approach: a pair is two positions i < j, and equal prices at different positions are different pairs. For each price add the number of EARLIER prices that complete it (the count of target - price in a dict of counts), and only then record the price. One pass, no pair is listed; the nested-loop idea checks every pair.
+def count_sum_pairs(numbers, target):
+    counts = {}
+    pairs = 0
+    for number in numbers:
+        pairs += counts.get(target - number, 0)
+        counts[number] = counts.get(number, 0) + 1
+    return pairs
+
+
+assert count_sum_pairs([1, 5, 5, 5, 9], 10) == 4 and count_sum_pairs([2, 2, 2], 4) == 3 and count_sum_pairs([1, 2, 3], 10) == 0 and count_sum_pairs([], 0) == 0 and count_sum_pairs([0, 0, 0, 0], 0) == 6
+
+
+# ---- 22 Split into two known words ---------------------------------------------------------------------------------
+# Approach: put the dictionary into a set. Try every cut position that leaves a non-empty left part and a non-empty right part, and look BOTH parts up in the set (the right part is the "partner" of the left part). The two parts may be the same word ('moonmoon'). A text of one letter or none cannot be cut.
+def can_split_into_two_words(text, dictionary):
+    words = set(dictionary)
+    for cut in range(1, len(text)):
+        if text[:cut] in words and text[cut:] in words:
+            return True
+    return False
+
+
+assert can_split_into_two_words("sunflower", ["sun", "flower", "moon"]) is True and can_split_into_two_words("moonmoon", ["moon"]) is True and can_split_into_two_words("sun", ["sun"]) is False and can_split_into_two_words("", ["a"]) is False and can_split_into_two_words("ab", ["a", "b"]) is True
+
+
+# ---- 23 Group anagrams by letter counts --------------------------------------------------------------------------
+# Approach: build the canonical key WITHOUT sorting: count the letters, 26 counters for a to z, and join the counts with commas ('eat' and 'tea' share the key). A dict from key to the words gives the groups in order of first appearance, each group in input order. (Sorting the letters instead is cheaper for short words: sorting 3 letters beats filling and joining 26 counters.)
+def group_anagrams_by_counts(words):
+    groups = {}
+    for word in words:
+        counts = [0] * 26
+        for letter in word:
+            counts[ord(letter) - 97] += 1
+        groups.setdefault(",".join(str(count) for count in counts), []).append(word)
+    return list(groups.values())
+
+
+assert group_anagrams_by_counts(["eat", "tea", "tan", "ate", "nat", "bat"]) == [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]] and group_anagrams_by_counts(["a", "b", "a"]) == [["a", "a"], ["b"]] and group_anagrams_by_counts([]) == [] and group_anagrams_by_counts(["", ""]) == [["", ""]]
+
+
+# ---- 24 Group shifted words -----------------------------------------------------------------------------------
+# Approach: shifting every letter by the same number of steps keeps the GAPS between neighbouring letters the same, so the key is the list of gaps, taken modulo 26 so that the wrap from z to a works ('xyz' and 'abc' both have gaps 1, 1; 'az' and 'ba' both have gap 25). A one-letter word has no gaps, so all one-letter words share the empty key. A dict from key to words keeps the order of first appearance.
+def group_shifted_words(words):
+    groups = {}
+    for word in words:
+        gaps = tuple((ord(word[index + 1]) - ord(word[index])) % 26 for index in range(len(word) - 1))
+        groups.setdefault(gaps, []).append(word)
+    return list(groups.values())
+
+
+assert group_shifted_words(["abc", "bcd", "acef", "xyz", "az", "ba", "a", "z"]) == [["abc", "bcd", "xyz"], ["acef"], ["az", "ba"], ["a", "z"]] and group_shifted_words([]) == []
+
+
+# ---- 25 Minimum index sum of two lists -----------------------------------------------------------------------
+# Approach: build a dict from restaurant to its position in the SECOND list, then walk the FIRST list once: for each restaurant that is in the dict the index sum is its two positions added; keep the smallest sum and the restaurants that reach it, in the order of the first list (a smaller sum starts the answer list again, an equal sum appends). The nested loop would try every restaurant of one list against every restaurant of the other.
+def minimum_index_sum(first, second):
+    position_in_second = {}
+    for index, name in enumerate(second):
+        position_in_second[name] = index
+    best = None
+    winners = []
+    for index, name in enumerate(first):
+        if name in position_in_second:
+            total = index + position_in_second[name]
+            if best is None or total < best:
+                best = total
+                winners = [name]
+            elif total == best:
+                winners.append(name)
+    return winners
+
+
+assert minimum_index_sum(["shogun", "tapioca", "burger"], ["burger", "shogun", "tapioca"]) == ["shogun"] and minimum_index_sum(["a", "b", "c"], ["c", "b", "a"]) == ["a", "b", "c"] and minimum_index_sum(["x"], ["y"]) == [] and minimum_index_sum([], []) == []
+
+# >>> PART TWO (problems 26-50) is appended below; the file ends with print("OK") only when it is complete.
+
+# ======================================================================================================
+# DRAFT NOTES (not code): design decisions already made for problems 26-50, worked out from the full problem texts
+# (read the JS reference in `### Solution NN` before relying on any of them). Names are snake_case.
+#
+# This file is a DRAFT of 01_hash_map_and_set_techniques.py: problems 1-25 pass under `python3 -I` (copy it to the
+# new track folder without the .txt suffix, then append problems 26-50 over the PART TWO marker above).
+#
+# 26 odd_one_out: toggling set (remove if present else add); the one left is the answer: next(iter(seen)).
+# 27 count_equal_domino_pairs: key (min, max) tuple; add the earlier count of the key (as in Problem 21).
+# 28 build_substitution_table: dict plain -> coded, None on a length mismatch, a letter with two images, or two letters with one image (keep a backward dict); no messages -> {}.
+# 29 fair_swap: diff = bob_total - alice_total must be even; for each Alice bar a in list order, b = a + diff // 2 must be in a set of Bob's bars; else None.
+# 30 make_symmetric_cache(compute): class with get(a, b) and compute_count(); key (min(a, b), max(a, b)) as a TUPLE (the JS text key 'a,b' exists to avoid '1'+'11' vs '11'+'1' collisions). Attributes compute / answers / calls.
+# 31 longest_streak: set of days; start a walk only where day - 1 is missing; tie -> smaller start day; [] for no days; do not sort.
+# 32 degree_span: first / last / count dicts; the answer is the smallest last - first + 1 among the values with the highest count; 0 for empty.
+# 33 can_pair_by_remainder: r = s % k (Python's % is already non-negative for k > 0); r == 0 or 2r == k needs an even count, otherwise counts[r] == counts[k - r]; odd length -> False.
+# 34 count_mismatched_pairs: key = numbers[i] - i; in-step pairs = pairs with equal keys (dict of counts, add the earlier count); answer = n * (n - 1) // 2 - in_step.
+# 35 has_values_within: bucket = x // (t + 1) (floor division works for negatives); same bucket -> True; neighbouring buckets -> check the difference <= t; store x in its bucket.
+# 36 longest_buildable_word: set of words; every prefix of length 1..len must be in the set; longest wins, ties alphabetical; '' when none.
+# 37 count_matching_row_column_pairs: tuple(row) counts in a dict; look up tuple(column); n == 0 -> 0.
+# 38 TwoSumStream: dict value -> count; has_pair_with_sum: complement present and (complement != value or count >= 2). Attribute name must not equal a method name.
+# 39 repeated_segments: seen + reported sets; report a segment at its SECOND appearance, once.
+# 40 count_rectangles: set of (x, y) tuples; for every pair of points with different x AND different y whose other two corners exist, count 1; divide the total by 2 (two diagonals per rectangle).
+# 41 count_canceling_tuples: dict of a[i] + b[j] sums; add sums.get(-(c + d), 0) for every c, d pair.
+# 42 TwoWayDictionary: two dicts (forward / backward); put refuses (False) a value owned by a DIFFERENT key, otherwise releases the key's old value first; get_value / get_key return None when absent; remove_key; size().
+# 43 fraction_to_decimal: long division with a dict remainder -> digit position; the same remainder again -> insert '(' there and append ')'; remainder 0 -> no parentheses; whole number -> no decimal point ('0.1(6)', '3.(142857)', '2').
+# 44 VersionedStore: dict key -> list of (time, value) (times increase per key); get = hand-written binary search for the last change with time <= query (bisect_right in real code); None when unknown or all later.
+# 45 find_duplicate_files: split the line by spaces; folder = first token; each file token is name(content): content = text between the first '(' and the last ')' (may be empty); group full paths by content in a dict; keep groups of 2+.
+# 46 find_duplicate_subtrees: class TreeNode(value, left=None, right=None). Use an ITERATIVE post-order (reverse of node-right-left pre-order), NOT recursion: 5000 nodes deep would overflow the browser's Python stack. key = '(' + left_key + ' ' + str(value) + ' ' + right_key + ')' with '#' for a missing child; report the node when its count becomes exactly 2.
+# 47 smallest_missing_positive: set; count up from 1.
+# 48 WordFilter: constructor stores every 'prefix#suffix' combination (prefixes word[:i] and suffixes word[j:] including the empty ones) -> index, later words overwrite; find returns the dict value or -1.
+# 49 frequent_pairs: per basket sorted(set(basket)) -> every pair (a, b) with a < b counted once per basket in a dict; keep count >= minimum_baskets; sort by (-count, a, b); rows [a, b, count].
+# 50 max_points_on_line: for each anchor count directions (dx, dy) reduced by math.gcd with the sign normalised (dx < 0, or dx == 0 and dy < 0 -> negate); best = biggest count + 1; len <= 2 -> len(points). The JS reference is a brute-force triple loop that ALSO counts duplicate points as on the line: replay it to see whether duplicates matter before choosing how to treat them.
+# ======================================================================================================

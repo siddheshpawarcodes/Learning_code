@@ -4,6 +4,8 @@ This file is the honest record of what has been built, what has been verified, w
 
 **As of 2026-11-04: the course content is complete.** All 79 planned practice topics are written with 50 problems and 50 solutions each, and all eight phase checkpoints and the mixed-practice file are in place. The sections below list known quality issues and how to re-check everything.
 
+**Python solutions tracks (in progress):** a Python approach and solution for every practice problem, topic by topic. Phases 5 and 6 are done; see [SOLUTIONS-HANDOFF.md](SOLUTIONS-HANDOFF.md) for the state, the workflow and what comes next.
+
 ## 1. Summary
 
 | | Count |
