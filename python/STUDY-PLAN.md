@@ -1,6 +1,6 @@
 # Python study plan
 
-A week-by-week order through all seven Python tracks, built around **1-2 hours a day**. It is meant to be followed, so it is honest about time: the full plan is about **31 weeks (7 months)**, and there are shorter routes below if you only need part of it.
+A week-by-week order through the seven learning tracks (0 to 6), built around **1-2 hours a day**. It is meant to be followed, so it is honest about time: the full plan is about **31 weeks (7 months)**, and there are shorter routes below if you only need part of it. The Solutions tracks (7 and up) are not scheduled here: open one beside the matching JavaScript topic when you want to compare your answer with a Python approach.
 
 The hours are estimates. A lesson is a 120-360 line file with exercises at the bottom, and reading it is the easy part: the learning happens when you change a value, break an `assert` on purpose, and write the exercises yourself. If a week takes you two weeks, that is normal. Repeat the week, do not skip it.
 

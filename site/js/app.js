@@ -1,12 +1,12 @@
 // App shell: sidebar, hash router, home dashboard, topic pages, progress UI, menu.
-import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261221';
-import * as store from './store.js?v=20261221';
-import { loadModel, unitForPath, prevNext, unitPath, JS_GUIDES, PY_GUIDES, JS_CHEATSHEETS, PY_CHEATSHEETS } from './curriculum.js?v=20261221';
-import { LANGS, getLang, setLang, hasChosenLang, langOfPath } from './lang.js?v=20261221';
-import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261221';
-import { decorateCode } from './runner.js?v=20261221';
-import { icon } from './icons.js?v=20261221';
-import { setupSearch } from './search.js?v=20261221';
+import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261222';
+import * as store from './store.js?v=20261222';
+import { loadModel, unitForPath, prevNext, unitPath, JS_GUIDES, PY_GUIDES, JS_CHEATSHEETS, PY_CHEATSHEETS } from './curriculum.js?v=20261222';
+import { LANGS, getLang, setLang, hasChosenLang, langOfPath } from './lang.js?v=20261222';
+import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261222';
+import { decorateCode } from './runner.js?v=20261222';
+import { icon } from './icons.js?v=20261222';
+import { setupSearch } from './search.js?v=20261222';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -505,7 +505,7 @@ function langChooser() {
     { class: 'card lang-choose', 'aria-labelledby': 'h-lang' },
     h('h2', { id: 'h-lang' }, 'What do you want to learn first?'),
     h('p', { class: 'muted' }, 'Both start from zero and run in your browser. You can switch any time from the menu or from the top of this page.'),
-    h('div', { class: 'lang-cards' }, card(LANGS[0], '79 topics with 50 practice problems each, from your first line of code to data structures and algorithms.'), card(LANGS[1], 'Seven tracks: fundamentals, DSA, backend, testing and more, with projects you build yourself.'))
+    h('div', { class: 'lang-cards' }, card(LANGS[0], '79 topics with 50 practice problems each, from your first line of code to data structures and algorithms.'), card(LANGS[1], 'Seven tracks (fundamentals, DSA, backend, testing and more, with projects you build yourself) plus Python solutions to the JavaScript practice problems.'))
   );
 }
 

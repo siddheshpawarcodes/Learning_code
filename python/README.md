@@ -1,6 +1,6 @@
 # Python tracks
 
-Seven tracks that sit beside the JavaScript course. Same teaching style: plain-English explanation first, then code you can run, then exercises.
+Nine tracks that sit beside the JavaScript course. Same teaching style: plain-English explanation first, then code you can run, then exercises. Tracks 0 to 6 are the Python course itself; tracks 7 and up hold a **Python approach and solution for every practice problem** of a JavaScript topic, so you can solve any problem in JavaScript or in Python.
 
 | Track | Folder | Lessons | Needs `pip install`? |
 |---|---|---|---|
@@ -11,7 +11,8 @@ Seven tracks that sit beside the JavaScript course. Same teaching style: plain-E
 | 4. Industry skills (testing, typing, logging, CLI, Git) | [04-industry-skills](04-industry-skills/) | 4 | pytest for lesson 1 |
 | 5. Python in depth (decorators, generators, the object model, profiling, packages) | [05-python-in-depth](05-python-in-depth/) | 5 | No |
 | 6. Build it yourself (seven projects with checks, and solutions) | [06-build-it-yourself](06-build-it-yourself/) | 7 | No |
-| 7. Solutions: data structures (Python approach and solution for every practice problem of a topic) | [07-solutions-data-structures](07-solutions-data-structures/) | 1 so far | No |
+| 7. Solutions: data structures (Phase 5 of the JavaScript course, 550 problems) | [07-solutions-data-structures](07-solutions-data-structures/) | 11 | No |
+| 8. Solutions: searching and sorting (Phase 6 of the JavaScript course, 400 problems) | [08-solutions-searching-and-sorting](08-solutions-searching-and-sorting/) | 8 | No |
 
 ## How every lesson works
 
@@ -34,6 +35,7 @@ Want a schedule? The [Python study plan](STUDY-PLAN.md) lays the tracks out week
 3b. **Build it yourself** as soon as fundamentals feel comfortable: writing code beats reading it.
 4. **DSA in Python** and **Python for backend**, in either order. DSA lesson 1 only needs fundamentals 1 and 2.
 5. **Industry skills, lessons 3 and 4** (logging/CLI and Git) any time. Git is worth learning on day one.
+6. **Solutions tracks** (7 and up) whenever you reach the matching JavaScript topic: try the problem yourself in either language first, then open the Python file to compare approaches.
 
 The DSA lessons are Python versions of ideas the JavaScript course teaches in depth. When a topic feels fast, read the matching JavaScript phase for the slow, from-zero explanation and the 50 practice problems: [complexity](../04-complexity-analysis/), [data structures](../05-data-structures/), [searching and sorting](../06-searching-and-sorting/), [problem-solving patterns](../07-problem-solving-patterns/).
 

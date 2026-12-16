@@ -15,7 +15,6 @@ export const JS_GUIDES = [
   { path: 'STUDY-PLAN.md', title: 'Study plan' },
   { path: 'LEARNING-ROADMAP.md', title: 'Learning roadmap' },
   { path: 'README.md', title: 'Course overview' },
-  { path: 'javascript/README.md', title: 'Real-world JavaScript' },
 ];
 export const PY_GUIDES = [
   { path: 'python/STUDY-PLAN.md', title: 'Python study plan' },
