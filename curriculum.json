@@ -652,6 +652,19 @@
           "for": "05-data-structures/03-linked-lists"
         }
       ]
+    },
+    {
+      "id": "py8",
+      "dir": "python/08-solutions-searching-and-sorting",
+      "title": "Solutions: searching and sorting",
+      "why": "Python approach and solution for every practice problem of the searching and sorting topics. Solve in JavaScript or Python, then compare.",
+      "items": [
+        {
+          "file": "01_linear_search.py",
+          "title": "Linear search: 50 problems",
+          "for": "06-searching-and-sorting/01-linear-search"
+        }
+      ]
     }
   ]
 }

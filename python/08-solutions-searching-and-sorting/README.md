@@ -1,0 +1,25 @@
+# Track 8: Solutions to the searching and sorting problems (Python)
+
+The JavaScript course has 50 practice problems for every topic. The ideas are the same in any language, so you can
+solve those problems in **JavaScript or Python, whichever you like**. This track is the Python side of Phase 6
+(searching and sorting): for each topic it gives you the **approach** and a **solution** for all 50 problems, in one
+file that runs in your browser and checks itself.
+
+## How to use it
+
+1. Open the topic's problem page (the table below links to it) and read a problem.
+2. Solve it yourself. Under the JavaScript starter code there is a Python stub, so you can start in Python in one click.
+3. Only then open the solutions file and compare. Read the **Approach** line first: if your idea was different but
+   correct, that is fine, and seeing a second way is the point.
+4. Run the whole file with the Run button, or on your computer with `python3 01_linear_search.py`. It prints `OK` last.
+
+Names follow one rule: `findFirstIndex` in the problem is `find_first_index` here. `undefined` is `None`, a thrown
+`RangeError` is a raised `IndexError`, and arrays are lists. Python has `list.index`, `bisect` and `sorted`, and the
+problems ask you to write the algorithms by hand, so the hand-written version comes first and a comment names the
+built-in you would normally use.
+
+## Topics
+
+| # | Topic | Problems | Python solutions |
+|---|---|---|---|
+| 1 | Linear search | [50 problems](../../06-searching-and-sorting/01-linear-search/problems.md) | [01_linear_search.py](01_linear_search.py) |
