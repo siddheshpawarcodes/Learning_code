@@ -645,6 +645,11 @@
           "file": "02_strings_as_data_structures.py",
           "title": "Strings as data structures: 50 problems",
           "for": "05-data-structures/02-strings-as-data-structures"
+        },
+        {
+          "file": "03_linked_lists.py",
+          "title": "Linked lists: 50 problems",
+          "for": "05-data-structures/03-linked-lists"
         }
       ]
     }
