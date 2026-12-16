@@ -26,3 +26,4 @@ built-in you would normally use.
 | 2 | Binary search | [50 problems](../../06-searching-and-sorting/02-binary-search/problems.md) | [02_binary_search.py](02_binary_search.py) |
 | 3 | Binary search variations | [50 problems](../../06-searching-and-sorting/03-binary-search-variations/problems.md) | [03_binary_search_variations.py](03_binary_search_variations.py) |
 | 4 | Elementary sorts | [50 problems](../../06-searching-and-sorting/04-elementary-sorts/problems.md) | [04_elementary_sorts.py](04_elementary_sorts.py) |
+| 5 | Merge sort | [50 problems](../../06-searching-and-sorting/05-merge-sort/problems.md) | [05_merge_sort.py](05_merge_sort.py) |

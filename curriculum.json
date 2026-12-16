@@ -678,6 +678,11 @@
           "file": "04_elementary_sorts.py",
           "title": "Elementary sorts: 50 problems",
           "for": "06-searching-and-sorting/04-elementary-sorts"
+        },
+        {
+          "file": "05_merge_sort.py",
+          "title": "Merge sort: 50 problems",
+          "for": "06-searching-and-sorting/05-merge-sort"
         }
       ]
     }
