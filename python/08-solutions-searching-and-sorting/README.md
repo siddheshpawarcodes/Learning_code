@@ -25,3 +25,4 @@ built-in you would normally use.
 | 1 | Linear search | [50 problems](../../06-searching-and-sorting/01-linear-search/problems.md) | [01_linear_search.py](01_linear_search.py) |
 | 2 | Binary search | [50 problems](../../06-searching-and-sorting/02-binary-search/problems.md) | [02_binary_search.py](02_binary_search.py) |
 | 3 | Binary search variations | [50 problems](../../06-searching-and-sorting/03-binary-search-variations/problems.md) | [03_binary_search_variations.py](03_binary_search_variations.py) |
+| 4 | Elementary sorts | [50 problems](../../06-searching-and-sorting/04-elementary-sorts/problems.md) | [04_elementary_sorts.py](04_elementary_sorts.py) |
