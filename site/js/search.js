@@ -1,9 +1,9 @@
 // Client-side search over the course navigation model (no server, no network).
 // The index is built once from the model: topic titles and scope text, phase titles,
 // guides, cheatsheets and assessments.
-import { GUIDES, CHEATSHEETS } from './curriculum.js?v=20261220';
-import { routeFor } from './markdown.js?v=20261220';
-import { iconSvg } from './icons.js?v=20261220';
+import { GUIDES, CHEATSHEETS } from './curriculum.js?v=20261221';
+import { routeFor } from './markdown.js?v=20261221';
+import { iconSvg } from './icons.js?v=20261221';
 
 const MAX_RESULTS = 8;
 
@@ -28,10 +28,12 @@ export function buildIndex(model) {
       }
     }
   }
-  // Python lessons: the word "python" is an extra keyword so a search for it lists them.
+  // Track lessons: the language name is an extra keyword so a search for it lists them.
   for (const track of model.tracks || []) {
-    add(track.readme, 'Python: ' + track.title, 'Python · Track overview', 'phase', 'python ' + track.why, -1);
-    for (const item of track.items) add(item.path, item.title, 'Python · ' + track.title, 'lesson', 'python py ' + item.why, 1);
+    const js = track.lang === 'js';
+    const name = js ? 'JavaScript' : 'Python';
+    add(track.readme, name + ': ' + track.title, name + ' · Track overview', 'phase', (js ? 'javascript js ' : 'python ') + track.why, -1);
+    for (const item of track.items) add(item.path, item.title, name + ' · ' + track.title, 'lesson', (js ? 'javascript js ' : 'python py ') + item.why, 1);
   }
   for (const c of CHEATSHEETS) add(c.path, c.title, 'Cheatsheet', 'cheatsheet', '', 1);
   for (const a of model.assessments) add(a.path, a.title, 'Assessment', 'assessment', '', 0);

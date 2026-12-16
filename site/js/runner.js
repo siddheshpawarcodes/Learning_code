@@ -1,8 +1,8 @@
 // In-browser code runner: Run buttons on ```js blocks and editable "Starter code" areas.
-import { workerMain } from './worker-source.js?v=20261220';
-import { RUN_TIMEOUT_MS, PY_RUN_TIMEOUT_MS, PYODIDE_BASE, PYODIDE_SRI } from './config.js?v=20261220';
-import { pyWorkerMain } from './py-worker-source.js?v=20261220';
-import * as store from './store.js?v=20261220';
+import { workerMain } from './worker-source.js?v=20261221';
+import { RUN_TIMEOUT_MS, PY_RUN_TIMEOUT_MS, PYODIDE_BASE, PYODIDE_SRI } from './config.js?v=20261221';
+import { pyWorkerMain } from './py-worker-source.js?v=20261221';
+import * as store from './store.js?v=20261221';
 
 // The console-style styles live in their own stylesheet, added to the page once.
 if (typeof document !== 'undefined' && !document.querySelector('link[data-runner-css]')) {
@@ -795,6 +795,16 @@ export function decorateCode(root, ctx) {
     // A whole Python lesson file that can run in the browser -> editable area
     if (isPy && ctx.python === 'edit') {
       buildEditor(pre, codeEl.textContent.replace(/\n$/, ''), ctx.path + '|' + ctx.key, { py: { name: ctx.name || 'lesson.py' } });
+      continue;
+    }
+
+    // A whole JavaScript track lesson: editable and runnable, or (needs Node or a terminal) read-only
+    if (isJs && ctx.js === 'edit') {
+      buildEditor(pre, codeEl.textContent.replace(/\n$/, ''), ctx.path + '|' + ctx.key);
+      continue;
+    }
+    if (isJs && ctx.js === 'view') {
+      buildBlock(pre, lang, false);
       continue;
     }
 

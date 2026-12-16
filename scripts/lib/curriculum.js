@@ -71,7 +71,7 @@ function checkManifest(manifest, topics) {
   return problems;
 }
 
-// Python tracks (the optional "tracks" list): unique ids, a folder and title each, and well-formed items.
+// Tracks (the optional "tracks" list; "lang" is "py" by default or "js"): unique ids, a folder and title each, and well-formed items.
 // A lesson that cannot run in the browser must say why; the site shows that reason to the learner.
 function checkTracks(manifest) {
   const problems = [];
@@ -81,12 +81,15 @@ function checkTracks(manifest) {
     if (!track.id || ids.has(track.id)) problems.push(label + ' needs a unique id');
     ids.add(track.id);
     if (!track.dir || !track.title) problems.push(label + ' needs a dir and a title');
+    const lang = track.lang === undefined ? 'py' : track.lang;
+    if (lang !== 'py' && lang !== 'js') problems.push(label + ' has lang "' + lang + '" (use "py" or "js")');
+    const codeExt = lang === 'js' ? 'js' : 'py';
     if (!Array.isArray(track.items) || track.items.length === 0) problems.push(label + ' needs at least one item');
     const files = new Set();
     for (const item of track.items || []) {
       const file = typeof item === 'string' ? item : item && item.file;
-      if (!file || !/\.(py|md)$/.test(file)) {
-        problems.push(label + ' has an item that is not a .py or .md file: ' + JSON.stringify(item));
+      if (!file || !new RegExp('\\.(' + codeExt + '|md)$').test(file)) {
+        problems.push(label + ' has an item that is not a .' + codeExt + ' or .md file: ' + JSON.stringify(item));
         continue;
       }
       if (files.has(file)) problems.push(label + ' lists "' + file + '" twice');

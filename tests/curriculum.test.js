@@ -78,4 +78,9 @@ test('checkTracks reports bad ids, bad items and local lessons without a reason'
   assert.match(text, /has run "maybe"/);
   assert.match(text, /needs a "why"/);
   assert.match(text, /needs at least one item/);
+  // JavaScript tracks take .js files, Python tracks take .py files, and an unknown language is reported
+  const js = checkTracks({ tracks: [{ id: 'j', lang: 'js', dir: 'javascript/x', title: 'J', items: ['a.js', 'b.md', 'c.py'] }] });
+  assert.equal(js.length, 1, js.join('\n'));
+  assert.match(js[0], /"c\.py"/);
+  assert.match(checkTracks({ tracks: [{ id: 'k', lang: 'ruby', dir: 'k', title: 'K', items: ['a.py'] }] }).join('\n'), /lang "ruby"/);
 });

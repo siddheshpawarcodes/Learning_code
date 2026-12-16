@@ -1,12 +1,12 @@
 // App shell: sidebar, hash router, home dashboard, topic pages, progress UI, menu.
-import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261220';
-import * as store from './store.js?v=20261220';
-import { loadModel, unitForPath, prevNext, unitPath, JS_GUIDES, PY_GUIDES, JS_CHEATSHEETS, PY_CHEATSHEETS } from './curriculum.js?v=20261220';
-import { LANGS, getLang, setLang, hasChosenLang, langOfPath } from './lang.js?v=20261220';
-import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261220';
-import { decorateCode } from './runner.js?v=20261220';
-import { icon } from './icons.js?v=20261220';
-import { setupSearch } from './search.js?v=20261220';
+import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261221';
+import * as store from './store.js?v=20261221';
+import { loadModel, unitForPath, prevNext, unitPath, JS_GUIDES, PY_GUIDES, JS_CHEATSHEETS, PY_CHEATSHEETS } from './curriculum.js?v=20261221';
+import { LANGS, getLang, setLang, hasChosenLang, langOfPath } from './lang.js?v=20261221';
+import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261221';
+import { decorateCode } from './runner.js?v=20261221';
+import { icon } from './icons.js?v=20261221';
+import { setupSearch } from './search.js?v=20261221';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -32,7 +32,7 @@ let currentPath = null;
 const sidebar = { links: new Map(), unitLinks: new Map(), phaseCounts: new Map(), phaseBars: new Map(), phaseEls: new Map(), trackCounts: new Map(), trackBars: new Map() };
 let pageRefresh = null; // called when progress changes, to update the open page header
 let lang = getLang(); // 'js' or 'py': which course the sidebar and the home page show
-const langUnits = () => (lang === 'py' ? model.pyUnits : model.units);
+const langUnits = () => model.unitsByLang[lang];
 
 // ---------- availability learned from real fetches (never probed, to keep the console quiet) ----------
 const AVAIL_KEY = 'jsdsa.missing';
@@ -100,7 +100,7 @@ function refreshProgressUI() {
     if (pb) pb.style.width = (track.units.length ? (d / track.units.length) * 100 : 0) + '%';
   }
   for (const [id, a] of sidebar.unitLinks) {
-    const unit = model.units.find((u) => u.id === id) || model.pyUnits.find((u) => u.id === id);
+    const unit = model.units.find((u) => u.id === id) || model.trackUnits.find((u) => u.id === id);
     if (!unit) continue;
     const state = a.querySelector('.state');
     const isDone = unitDone(unit);
@@ -114,7 +114,10 @@ function refreshProgressUI() {
 }
 
 // ---------- sidebar ----------
-const GUIDE_ICONS = { 'START-HERE.md': 'play', 'STUDY-PLAN.md': 'calendar', 'LEARNING-ROADMAP.md': 'map', 'README.md': 'book', 'python/STUDY-PLAN.md': 'calendar', 'python/README.md': 'book' };
+const GUIDE_ICONS = { 'javascript/README.md': 'book', 'START-HERE.md': 'play', 'STUDY-PLAN.md': 'calendar', 'LEARNING-ROADMAP.md': 'map', 'README.md': 'book', 'python/STUDY-PLAN.md': 'calendar', 'python/README.md': 'book' };
+
+// Python tracks are numbered (py0...), JavaScript ones lettered (jsa...), so a badge never looks like a phase number.
+const trackBadge = (track) => track.id.slice(2).toUpperCase();
 
 function navLink(path, text, extra) {
   const a = h('a', { href: routeFor(path), class: 'nav-link' }, text);
@@ -185,9 +188,11 @@ function buildSidebar() {
     nav.append(d);
   }
 
-  if (lang === 'py' && model.tracks.length) {
-    nav.append(h('p', { class: 'nav-heading' }, 'Python tracks'));
-    for (const track of model.tracks) {
+  // The tracks of the chosen language: Python's are its whole course, JavaScript's follow the phases.
+  const trackGroups = (heading, tracks, langName) => {
+    if (!tracks.length) return;
+    nav.append(h('p', { class: 'nav-heading' }, heading));
+    for (const track of tracks) {
       const count = h('span', { class: 'pcount' }, '');
       const pbar = h('span', { class: 'pbar-fill' });
       sidebar.trackCounts.set(track.id, count);
@@ -197,8 +202,8 @@ function buildSidebar() {
         { class: 'nav-phase' },
         h(
           'summary',
-          { title: 'Python: ' + track.title },
-          h('span', { class: 'pnum' }, track.id.slice(2)),
+          { title: langName + ': ' + track.title },
+          h('span', { class: 'pnum' }, trackBadge(track)),
           h('span', { class: 'ptext' }, h('span', { class: 'ptitle' }, track.title), h('span', { class: 'pbar' }, pbar)),
           count
         )
@@ -217,7 +222,9 @@ function buildSidebar() {
       d.append(list);
       nav.append(d);
     }
-  }
+  };
+  if (lang === 'py') trackGroups('Python tracks', model.tracks.filter((x) => x.lang === 'py'), 'Python');
+  else trackGroups('Real-world JavaScript', model.tracks.filter((x) => x.lang === 'js'), 'JavaScript');
 
   const more = (title, items, iconName) => {
     const d = h('details', { class: 'nav-phase' }, h('summary', { title }, h('span', { class: 'pnum ico-only' }, icon(iconName, 16)), h('span', { class: 'ptext' }, h('span', { class: 'ptitle' }, title))));
@@ -347,7 +354,7 @@ function pageHeader(path, meta) {
     frag.append(crumb);
   }
   const track = meta && meta.track;
-  if (track) frag.append(h('p', { class: 'crumb' }, h('a', { href: routeFor(track.readme) }, 'Python: ' + track.title)));
+  if (track) frag.append(h('p', { class: 'crumb' }, h('a', { href: routeFor(track.readme) }, (track.lang === 'js' ? 'JavaScript: ' : 'Python: ') + track.title)));
   pageRefresh = null;
   if (meta && meta.topic) {
     const t = meta.topic;
@@ -429,8 +436,8 @@ function errorView(path, message) {
 }
 
 // ---------- pages ----------
-const unitTime = (u) => (u.kind === 'topic' ? 'about ' + u.hours + ' h' : u.kind === 'pylesson' ? 'Lesson' : 'Read');
-const unitLabel = (u) => (u.kind === 'pylesson' ? 'Python · ' + u.track.title : u.kind === 'topic' ? 'Phase ' + u.phase.id + ' · Topic ' + u.label : 'Phase ' + u.phase.id + ' · Guide');
+const unitTime = (u) => (u.kind === 'topic' ? 'about ' + u.hours + ' h' : u.kind === 'tracklesson' ? 'Lesson' : 'Read');
+const unitLabel = (u) => (u.kind === 'tracklesson' ? (u.track.lang === 'js' ? 'JavaScript' : 'Python') + ' · ' + u.track.title : u.kind === 'topic' ? 'Phase ' + u.phase.id + ' · Topic ' + u.label : 'Phase ' + u.phase.id + ' · Guide');
 
 function donut(done, inProg, total) {
   const R = 54;
@@ -502,13 +509,16 @@ function langChooser() {
   );
 }
 
+const groupBadge = (g) => (typeof g.id === 'string' ? trackBadge(g) : String(g.id));
+
 function renderHome() {
   const main = $('#content');
   main.innerHTML = '';
   pageRefresh = null;
   document.title = SITE_NAME;
   const py = lang === 'py';
-  const groups = py ? model.tracks : model.phases;
+  const jsTracks = model.tracks.filter((x) => x.lang === 'js');
+  const groups = py ? model.tracks.filter((x) => x.lang === 'py') : model.phases.concat(jsTracks);
   const units = langUnits();
   const total = units.length;
   const done = units.filter(unitDone).length;
@@ -554,7 +564,7 @@ function renderHome() {
   wrap.append(hero);
 
   // Progress card: one row per phase
-  const rows = h('div', { class: 'prog-rows', tabindex: '0', role: 'region', 'aria-label': py ? 'Progress by track' : 'Progress by phase' });
+  const rows = h('div', { class: 'prog-rows', tabindex: '0', role: 'region', 'aria-label': py ? 'Progress by track' : 'Progress by phase and track' });
   for (const phase of groups) {
     const t = phase.units.length;
     const d = phase.units.filter(unitDone).length;
@@ -564,7 +574,7 @@ function renderHome() {
       h(
         'a',
         { class: 'prog-row', href: routeFor(nx ? unitPath(nx) : phase.readme), title: d + ' of ' + t + ' done' },
-        h('span', { class: 'num-badge' }, py ? phase.id.slice(2) : String(phase.id)),
+        h('span', { class: 'num-badge' }, groupBadge(phase)),
         h('span', { class: 'prog-title' }, phase.title),
         h('span', { class: 'thin-bar', role: 'presentation' }, h('i', { style: 'width:' + p + '%' })),
         h('span', { class: 'pct-pill' }, p + '%')
@@ -641,30 +651,37 @@ function renderHome() {
   );
   wrap.append(h('div', { class: 'dash' }, progressCard, donutCard, nextCard, aboutCard, weekCard));
 
-  // Phase cards
-  wrap.append(h('h2', { class: 'section-h' }, py ? 'The Python tracks' : 'The course'));
-  if (py) wrap.append(h('p', { class: 'muted' }, 'Read, edit and run Python lessons in your browser, then build backend projects on your computer.'));
-  const grid = h('div', { class: 'phases' });
-  for (const phase of groups) {
+  // Phase and track cards
+  const groupCard = (phase) => {
+    const isTrack = typeof phase.id === 'string';
     const t = phase.units.length;
     const d = phase.units.filter(unitDone).length;
     const next = phase.units.find((u) => !unitDone(u)) || phase.units[0];
     const label = !t ? 'Open' : d === 0 ? 'Start' : d === t ? 'Review' : 'Continue';
     const p = pctOf(d, t);
-    grid.append(
-      h(
-        'article',
-        { class: 'phase-card' },
-        h('div', { class: 'pc-top' }, h('span', { class: 'num-badge' }, py ? phase.id.slice(2) : String(phase.id)), h('span', { class: 'pct-pill' }, p + '%')),
-        h('h3', {}, phase.title),
-        h('p', { class: 'why' }, phase.why),
-        t ? h('div', { class: 'thin-bar', role: 'presentation' }, h('i', { style: 'width:' + p + '%' })) : null,
-        h('p', { class: 'muted pc-count' }, t ? d + ' of ' + t + (py || phase.type === 'orientation' ? ' lessons' : ' topics') + ' done' : 'Overview'),
-        h('a', { class: 'btn primary', href: routeFor(next ? unitPath(next) : phase.readme), 'aria-label': label + (py ? ' Python track ' : ' phase ') + phase.id + ': ' + phase.title }, label)
-      )
+    return h(
+      'article',
+      { class: 'phase-card' },
+      h('div', { class: 'pc-top' }, h('span', { class: 'num-badge' }, groupBadge(phase)), h('span', { class: 'pct-pill' }, p + '%')),
+      h('h3', {}, phase.title),
+      h('p', { class: 'why' }, phase.why),
+      t ? h('div', { class: 'thin-bar', role: 'presentation' }, h('i', { style: 'width:' + p + '%' })) : null,
+      h('p', { class: 'muted pc-count' }, t ? d + ' of ' + t + (isTrack || phase.type === 'orientation' ? ' lessons' : ' topics') + ' done' : 'Overview'),
+      h('a', { class: 'btn primary', href: routeFor(next ? unitPath(next) : phase.readme), 'aria-label': label + (isTrack ? (phase.lang === 'js' ? ' JavaScript track ' : ' Python track ') : ' phase ') + phase.id + ': ' + phase.title }, label)
     );
-  }
+  };
+  wrap.append(h('h2', { class: 'section-h' }, py ? 'The Python tracks' : 'The course'));
+  if (py) wrap.append(h('p', { class: 'muted' }, 'Read, edit and run Python lessons in your browser, then build backend projects on your computer.'));
+  const grid = h('div', { class: 'phases' });
+  for (const phase of py ? groups : model.phases) grid.append(groupCard(phase));
   wrap.append(grid);
+  if (!py && jsTracks.length) {
+    wrap.append(h('h2', { class: 'section-h' }, 'Real-world JavaScript'));
+    wrap.append(h('p', { class: 'muted' }, 'The course above teaches you to solve problems. These tracks teach the rest of the job: modern syntax, async code, the web, testing, and projects you build yourself. Run and edit them right here.'));
+    const tgrid = h('div', { class: 'phases' });
+    for (const track of jsTracks) tgrid.append(groupCard(track));
+    wrap.append(tgrid);
+  }
 
   main.append(wrap, footer());
   highlightNav(null);
@@ -714,9 +731,17 @@ async function renderCode(path, meta, token) {
   const isPy = name.endsWith('.py');
   const rawLink = h('a', { href: encodeURI(path), target: '_blank', rel: 'noopener' }, 'open the raw file');
   // A Python file runs in the browser only when curriculum.json says so; any other .py file (a project's code) is read-only.
+  const trackItem = meta.item && meta.item.kind === 'tracklesson' ? meta.item : null;
   const pyRun = isPy && meta.item && meta.item.run === 'browser';
+  const jsLocal = !isPy && trackItem && trackItem.run === 'local'; // a track's JavaScript file that needs Node, a terminal or a browser tab
+  const jsEdit = !isPy && trackItem && trackItem.run === 'browser'; // a track's JavaScript lesson: editable, runs in the page
   article.append(h('h1', {}, name));
-  if (!isPy) {
+  if (jsLocal) {
+    const why = trackItem.why || 'It needs Node.js features the in-page runner does not have.';
+    article.append(h('p', { class: 'notice' }, 'This file does not run in the browser. ' + why + ' Run it on your computer: ', h('code', {}, 'node ' + name), ' (inside its folder), or ', rawLink, '.'));
+  } else if (jsEdit) {
+    article.append(h('p', { class: 'muted' }, 'This lesson runs right here in your browser. Change anything and press Run, or ', rawLink, ' to run it with Node on your computer.'));
+  } else if (!isPy) {
     article.append(h('p', { class: 'muted' }, 'A runnable file. Press Run to execute it here, or ', rawLink, ' to run it with Node on your computer.'));
   } else if (pyRun) {
     article.append(h('p', { class: 'muted' }, 'This Python runs right here in your browser. Change anything and press Run, or ', rawLink, ' to run it on your computer with python3. The first run downloads the Python runtime (about 10 MB, then it is cached).'));
@@ -729,7 +754,7 @@ async function renderCode(path, meta, token) {
   const pre = h('pre', {}, h('code', { class: 'language-' + (isPy ? 'python' : 'js'), text: res.text.replace(/\n$/, '') }));
   const holder = h('div', {}, pre);
   article.append(holder);
-  decorateCode(holder, { path, key: 'file', name, python: pyRun ? 'edit' : 'view' });
+  decorateCode(holder, { path, key: 'file', name, python: pyRun ? 'edit' : 'view', js: jsLocal ? 'view' : jsEdit ? 'edit' : undefined });
   main.append(article);
   const pn = pageNav(path);
   if (pn) main.append(pn);

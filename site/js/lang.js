@@ -55,6 +55,6 @@ export function setLang(lang, chosen) {
 export function langOfPath(path) {
   if (!path) return null;
   if (path.startsWith('python/') || path === 'cheatsheets/python-reference.md') return 'py';
-  if (/^\d\d-[^/]+\//.test(path) || path.startsWith('assessments/') || path === 'cheatsheets/javascript-reference.md') return 'js';
+  if (/^\d\d-[^/]+\//.test(path) || path.startsWith('assessments/') || path.startsWith('javascript/') || path === 'cheatsheets/javascript-reference.md') return 'js';
   return null;
 }

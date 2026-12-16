@@ -15,6 +15,7 @@ export const JS_GUIDES = [
   { path: 'STUDY-PLAN.md', title: 'Study plan' },
   { path: 'LEARNING-ROADMAP.md', title: 'Learning roadmap' },
   { path: 'README.md', title: 'Course overview' },
+  { path: 'javascript/README.md', title: 'Real-world JavaScript' },
 ];
 export const PY_GUIDES = [
   { path: 'python/STUDY-PLAN.md', title: 'Python study plan' },
@@ -101,31 +102,34 @@ export async function loadModel() {
     phases.push(phase);
   }
 
-  // Python tracks (a separate list in curriculum.json: they have no problem sets or checkpoints).
-  // Each item is a lesson file in "<track dir>/"; run is 'browser' (Pyodide) or 'local' (needs a terminal).
+  // Tracks (a separate list in curriculum.json: they have no problem sets or checkpoints). A track belongs to
+  // Python ("lang": "py", the default) or to JavaScript ("lang": "js"). Each item is a lesson file in "<track dir>/";
+  // run is 'browser' (the in-page runner) or 'local' (needs a terminal), and only matters for .py and .js files.
   const tracks = [];
   const pyUnits = [];
+  const jsTrackUnits = [];
   for (const t of manifest.tracks || []) {
-    const track = { id: t.id, dir: t.dir, title: t.title, why: t.why || '', readme: t.dir + '/README.md', items: [], units: [] };
+    const lang = t.lang === 'js' ? 'js' : 'py';
+    const track = { id: t.id, dir: t.dir, title: t.title, why: t.why || '', lang, readme: t.dir + '/README.md', items: [], units: [] };
     pages.set(track.readme, { title: t.title + ': overview', track, kind: 'track' });
     for (const raw of t.items || []) {
       const file = typeof raw === 'string' ? raw : raw.file;
       const path = t.dir + '/' + file;
-      const isPy = file.endsWith('.py');
+      const isCode = file.endsWith('.py') || file.endsWith('.js');
       const item = {
-        kind: 'pylesson',
+        kind: 'tracklesson',
         id: path,
         path,
         title: (raw && raw.title) || titleFromFile(file),
         track,
         label: pad(track.items.length + 1),
-        run: isPy ? (raw && raw.run === 'local' ? 'local' : 'browser') : null,
+        run: isCode ? (raw && raw.run === 'local' ? 'local' : 'browser') : null,
         why: (raw && raw.why) || '',
       };
       track.items.push(item);
       track.units.push(item);
-      pyUnits.push(item);
-      pages.set(path, { title: item.title, item, track, kind: isPy ? 'pycode' : 'pyguide' });
+      (lang === 'js' ? jsTrackUnits : pyUnits).push(item);
+      pages.set(path, { title: item.title, item, track, kind: isCode ? 'trackcode' : 'trackguide' });
     }
     tracks.push(track);
   }
@@ -140,7 +144,10 @@ export async function loadModel() {
   // Prefix sequence with the Phase 0 README so "next" from the roadmap flows in.
   const units = phases.flatMap((p) => p.units);
 
-  return { manifest, phases, topics, pages, sequence, units, assessments, tracks, pyUnits };
+  // What each language counts as its course: JavaScript is the topics and guides plus its tracks; Python is its tracks.
+  const unitsByLang = { js: units.concat(jsTrackUnits), py: pyUnits };
+  const trackUnits = pyUnits.concat(jsTrackUnits);
+  return { manifest, phases, topics, pages, sequence, units, assessments, tracks, pyUnits, jsTrackUnits, trackUnits, unitsByLang };
 }
 
 // Which sequence entry (topic or guide) a path belongs to, if any.
@@ -148,12 +155,12 @@ export function unitForPath(model, path) {
   const meta = model.pages.get(path);
   if (!meta) return null;
   if (meta.topic) return meta.topic;
-  if (meta.item && (meta.item.kind === 'guide' || meta.item.kind === 'pylesson')) return meta.item;
+  if (meta.item && (meta.item.kind === 'guide' || meta.item.kind === 'tracklesson')) return meta.item;
   return null;
 }
 
 export function prevNext(model, unit) {
-  const seq = unit.track ? model.pyUnits : model.sequence; // Python lessons have their own order
+  const seq = unit.track ? (unit.track.lang === 'js' ? model.jsTrackUnits : model.pyUnits) : model.sequence; // each language's track lessons have their own order
   const i = seq.indexOf(unit);
   if (i < 0) return {};
   return { prev: seq[i - 1], next: seq[i + 1] };

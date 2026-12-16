@@ -38,7 +38,7 @@ test('every page the manifest lists maps to the language of its section', async 
   const { manifest } = loadCurriculum(path.resolve(__dirname, '..'));
   for (const track of manifest.tracks) for (const item of track.items) {
     const file = typeof item === 'string' ? item : item.file;
-    assert.equal(langOfPath(track.dir + '/' + file), 'py', track.dir + '/' + file);
+    assert.equal(langOfPath(track.dir + '/' + file), track.lang === 'js' ? 'js' : 'py', track.dir + '/' + file);
   }
   for (const phase of manifest.phases) assert.equal(langOfPath(phase.dir + '/README.md'), 'js', phase.dir);
 });
@@ -55,4 +55,10 @@ test('getLang defaults to JavaScript and ignores values it does not know', async
   setLang('py', true);
   assert.equal(hasChosenLang(), true);
   assert.equal(isLang('js') && isLang('py') && !isLang('c'), true);
+});
+
+test('javascript/ pages belong to the JavaScript language', async () => {
+  const { langOfPath } = await load();
+  assert.equal(langOfPath('javascript/README.md'), 'js');
+  assert.equal(langOfPath('javascript/02-async-javascript/02_promises.js'), 'js');
 });
