@@ -693,6 +693,11 @@
           "file": "07_counting_sort.py",
           "title": "Counting sort and radix sort: 50 problems",
           "for": "06-searching-and-sorting/07-counting-sort"
+        },
+        {
+          "file": "08_sorting_based_problem_solving.py",
+          "title": "Sorting-based problem solving: 50 problems",
+          "for": "06-searching-and-sorting/08-sorting-based-problem-solving"
         }
       ]
     }

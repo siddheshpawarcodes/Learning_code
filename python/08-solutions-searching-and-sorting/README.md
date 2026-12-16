@@ -29,3 +29,4 @@ built-in you would normally use.
 | 5 | Merge sort | [50 problems](../../06-searching-and-sorting/05-merge-sort/problems.md) | [05_merge_sort.py](05_merge_sort.py) |
 | 6 | Quicksort | [50 problems](../../06-searching-and-sorting/06-quicksort/problems.md) | [06_quicksort.py](06_quicksort.py) |
 | 7 | Counting sort | [50 problems](../../06-searching-and-sorting/07-counting-sort/problems.md) | [07_counting_sort.py](07_counting_sort.py) |
+| 8 | Sorting-based problem solving | [50 problems](../../06-searching-and-sorting/08-sorting-based-problem-solving/problems.md) | [08_sorting_based_problem_solving.py](08_sorting_based_problem_solving.py) |
