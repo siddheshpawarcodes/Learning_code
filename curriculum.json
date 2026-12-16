@@ -610,6 +610,11 @@
           "file": "06_hash_tables_and_sets.py",
           "title": "Hash tables and sets: 50 problems",
           "for": "05-data-structures/06-hash-tables-and-sets"
+        },
+        {
+          "file": "07_trees_and_binary_trees.py",
+          "title": "Trees and binary trees: 50 problems",
+          "for": "05-data-structures/07-trees-and-binary-trees"
         }
       ]
     }
