@@ -61,6 +61,8 @@ Goal: stop reading code and start writing it, then add the habits (tests, types,
 | 11 | [Typing and dataclasses](04-industry-skills/02_typing_and_dataclasses.py) | You can add type hints to a file, turn a plain class into a dataclass, and explain what a hint does and does not do at run time. |
 | 12 | [Logging, config and CLI](04-industry-skills/03_logging_config_and_cli.py), then finish the Git guide. **Portfolio piece 1:** turn your Expense tracker into a command-line program that reads a CSV path from `argparse`. | The program is in a Git repository with a README, a test file and at least five commits. |
 
+**Extra practice, any time:** the last three [Build it yourself](06-build-it-yourself/README.md) projects (Todo manager, Text adventure engine, URL shortener) are not scheduled above. Do one whenever a week feels light, or a month after Phase 2 as a revision test: write it from a blank file first and only then compare with the starter's checks.
+
 **Checkpoint 2:** open your Expense tracker repository on a different computer (or a fresh folder), follow only your own README, and run it. If something is missing from the README, that is the lesson. Fix it.
 
 ## Phase 3: Data structures and algorithms (weeks 13-16)

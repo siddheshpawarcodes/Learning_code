@@ -10,7 +10,7 @@ Seven tracks that sit beside the JavaScript course. Same teaching style: plain-E
 | 3. Python for backend | [03-python-for-backend](03-python-for-backend/) | 7 (including two FastAPI projects and a capstone API) | Lessons 3, 6 and 7 |
 | 4. Industry skills (testing, typing, logging, CLI, Git) | [04-industry-skills](04-industry-skills/) | 4 | pytest for lesson 1 |
 | 5. Python in depth (decorators, generators, the object model, profiling, packages) | [05-python-in-depth](05-python-in-depth/) | 5 | No |
-| 6. Build it yourself (four projects with checks, and solutions) | [06-build-it-yourself](06-build-it-yourself/) | 4 | No |
+| 6. Build it yourself (seven projects with checks, and solutions) | [06-build-it-yourself](06-build-it-yourself/) | 7 | No |
 
 ## How every lesson works
 

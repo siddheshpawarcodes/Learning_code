@@ -530,7 +530,7 @@
       "id": "py6",
       "dir": "python/06-build-it-yourself",
       "title": "Build it yourself",
-      "why": "Four small projects: the functions are named and tested, you write the code and watch the checks turn green.",
+      "why": "Seven small projects: the functions are named and tested, you write the code and watch the checks turn green.",
       "items": [
         {
           "file": "01_hangman.py",
@@ -549,6 +549,18 @@
           "title": "Log analyzer"
         },
         {
+          "file": "05_todo_manager.py",
+          "title": "Todo manager"
+        },
+        {
+          "file": "06_text_adventure.py",
+          "title": "Text adventure engine"
+        },
+        {
+          "file": "07_url_shortener.py",
+          "title": "URL shortener"
+        },
+        {
           "file": "solutions/01_hangman.py",
           "title": "Solution: Hangman engine"
         },
@@ -563,6 +575,18 @@
         {
           "file": "solutions/04_log_analyzer.py",
           "title": "Solution: Log analyzer"
+        },
+        {
+          "file": "solutions/05_todo_manager.py",
+          "title": "Solution: Todo manager"
+        },
+        {
+          "file": "solutions/06_text_adventure.py",
+          "title": "Solution: Text adventure engine"
+        },
+        {
+          "file": "solutions/07_url_shortener.py",
+          "title": "Solution: URL shortener"
         }
       ]
     }

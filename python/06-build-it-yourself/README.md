@@ -2,7 +2,7 @@
 
 Reading code teaches you a little. **Writing it teaches you the rest.** Each project here is a file with the functions already named, documented and tested, and the bodies left for you. The checks are a to-do list that turns green as you work.
 
-All four run in your browser on this site (standard library only). Your edits are saved in your browser, so you can come back tomorrow.
+All seven run in your browser on this site (standard library only). Your edits are saved in your browser, so you can come back tomorrow.
 
 | # | Project | You practise |
 |---|---|---|
@@ -10,6 +10,9 @@ All four run in your browser on this site (standard library only). Your edits ar
 | 2 | [Expense tracker](02_expense_tracker.py) | Parsing CSV text, cleaning data, `try`/`except`, grouping and summing with dictionaries, `sorted(key=...)`, formatting a table. About 1 hour. |
 | 3 | [Bank accounts](03_bank_accounts.py) | Classes, validation, custom exceptions, `@property`, all-or-nothing operations, a statement. About 1 hour. |
 | 4 | [Log analyzer](04_log_analyzer.py) | Regular expressions, counting, averages, grouping, parsing messy real-world lines. About 1 hour. |
+| 5 | [Todo manager](05_todo_manager.py) | A list of records, validation, filtering and sorting, formatting lines, saving and loading JSON and rejecting bad data. About 1 hour. |
+| 6 | [Text adventure engine](06_text_adventure.py) | State in a dictionary, a command parser with aliases, a locked door, copying data so the original is safe, a small game loop. About 1.5 hours. |
+| 7 | [URL shortener](07_url_shortener.py) | Base-62 encoding, cleaning and validating links with `urllib.parse`, a service class with aliases, click counts and a top list. About 1.5 hours. |
 
 ## How to work (the loop that makes you a programmer)
 
@@ -29,6 +32,9 @@ The checks prove your functions are right, not that the project is finished. Eac
 - **Expense tracker:** read a real CSV file with `open()`, accept the file name as a command-line argument with `argparse`, and write a monthly chart with text bars.
 - **Bank accounts:** save and load the bank as JSON, and add interest. Then write your own tests with `pytest` (see the testing project in [Industry skills](../04-industry-skills/README.md)).
 - **Log analyzer:** point it at a real log (your own app's, or generate one), add a `--level ERROR` filter, and find the busiest minute.
+- **Todo manager:** wrap it in a command-line program (`add`, `done`, `list`) that loads and saves a `todo.json` file between runs.
+- **Text adventure engine:** add a `main()` with `input()` and a world of your own with at least eight rooms and two locked doors. Run it on your computer.
+- **URL shortener:** put it behind the FastAPI skills from the [backend track](../03-python-for-backend/README.md): a `POST /shorten` route and a `GET /{code}` redirect.
 
 Put the finished versions in a Git repository with a README that says what it does and how to run it. That repository is a portfolio piece, and the habit of finishing small things is what employers look for.
 
