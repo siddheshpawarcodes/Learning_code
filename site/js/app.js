@@ -1,11 +1,12 @@
 // App shell: sidebar, hash router, home dashboard, topic pages, progress UI, menu.
-import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261217';
-import * as store from './store.js?v=20261217';
-import { loadModel, unitForPath, prevNext, unitPath, GUIDES, CHEATSHEETS } from './curriculum.js?v=20261217';
-import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261217';
-import { decorateCode } from './runner.js?v=20261217';
-import { icon } from './icons.js?v=20261217';
-import { setupSearch } from './search.js?v=20261217';
+import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261219';
+import * as store from './store.js?v=20261219';
+import { loadModel, unitForPath, prevNext, unitPath, JS_GUIDES, PY_GUIDES, JS_CHEATSHEETS, PY_CHEATSHEETS } from './curriculum.js?v=20261219';
+import { LANGS, getLang, setLang, hasChosenLang, langOfPath } from './lang.js?v=20261219';
+import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261219';
+import { decorateCode } from './runner.js?v=20261219';
+import { icon } from './icons.js?v=20261219';
+import { setupSearch } from './search.js?v=20261219';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -30,6 +31,8 @@ let navToken = 0;
 let currentPath = null;
 const sidebar = { links: new Map(), unitLinks: new Map(), phaseCounts: new Map(), phaseBars: new Map(), phaseEls: new Map(), trackCounts: new Map(), trackBars: new Map() };
 let pageRefresh = null; // called when progress changes, to update the open page header
+let lang = getLang(); // 'js' or 'py': which course the sidebar and the home page show
+const langUnits = () => (lang === 'py' ? model.pyUnits : model.units);
 
 // ---------- availability learned from real fetches (never probed, to keep the console quiet) ----------
 const AVAIL_KEY = 'jsdsa.missing';
@@ -71,8 +74,9 @@ function applyTheme(t) {
 const unitDone = (u) => store.isDone(u.id);
 
 function overall() {
-  const total = model.units.length;
-  const done = model.units.filter(unitDone).length;
+  const units = langUnits();
+  const total = units.length;
+  const done = units.filter(unitDone).length;
   return { done, total };
 }
 
@@ -80,7 +84,7 @@ function refreshProgressUI() {
   const { done, total } = overall();
   $('#overall-text').textContent = done + '/' + total;
   $('#overall-bar').style.width = (total ? (done / total) * 100 : 0) + '%';
-  $('#overall').setAttribute('aria-label', 'Overall progress: ' + done + ' of ' + total + ' topics done');
+  $('#overall').setAttribute('aria-label', 'Overall progress: ' + done + ' of ' + total + (lang === 'py' ? ' lessons done' : ' topics done'));
   for (const phase of model.phases) {
     const d = phase.units.filter(unitDone).length;
     const c = sidebar.phaseCounts.get(phase.id);
@@ -110,7 +114,7 @@ function refreshProgressUI() {
 }
 
 // ---------- sidebar ----------
-const GUIDE_ICONS = { 'START-HERE.md': 'play', 'STUDY-PLAN.md': 'calendar', 'LEARNING-ROADMAP.md': 'map', 'README.md': 'book' };
+const GUIDE_ICONS = { 'START-HERE.md': 'play', 'STUDY-PLAN.md': 'calendar', 'LEARNING-ROADMAP.md': 'map', 'README.md': 'book', 'python/STUDY-PLAN.md': 'calendar', 'python/README.md': 'book' };
 
 function navLink(path, text, extra) {
   const a = h('a', { href: routeFor(path), class: 'nav-link' }, text);
@@ -127,12 +131,19 @@ function iconLink(path, text, iconName) {
 function buildSidebar() {
   const nav = $('#nav');
   nav.innerHTML = '';
+  // buildSidebar runs again whenever the language changes, so forget the previous language's links first
+  for (const m of Object.values(sidebar)) if (m instanceof Map) m.clear();
   const home = h('a', { href: '#/', class: 'nav-link', 'data-home': '', title: 'Home' }, h('span', { class: 'nico' }, icon('home', 18)), h('span', { class: 'ntext' }, 'Home'));
   sidebar.home = home;
-  nav.append(h('div', { class: 'nav-group' }, home, GUIDES.map((g) => iconLink(g.path, g.title, GUIDE_ICONS[g.path] || 'file'))));
+  nav.append(h('div', { class: 'nav-group' }, home, (lang === 'py' ? PY_GUIDES : JS_GUIDES).map((g) => iconLink(g.path, g.title, GUIDE_ICONS[g.path] || 'file'))));
 
-  nav.append(h('p', { class: 'nav-heading' }, 'Course'));
-  for (const phase of model.phases) {
+  // One button to fold every open section away, so a long list can be minimised in a click.
+  const foldAll = h('button', { type: 'button', class: 'nav-tool', title: 'Close every open section in this menu' }, 'Collapse all sections');
+  foldAll.addEventListener('click', () => nav.querySelectorAll('details.nav-phase[open]').forEach((d) => (d.open = false)));
+  nav.append(h('div', { class: 'nav-tools' }, foldAll));
+
+  if (lang === 'js') nav.append(h('p', { class: 'nav-heading' }, 'Course'));
+  for (const phase of lang === 'js' ? model.phases : []) {
     const count = h('span', { class: 'pcount' }, '');
     const pbar = h('span', { class: 'pbar-fill' });
     sidebar.phaseCounts.set(phase.id, count);
@@ -174,8 +185,8 @@ function buildSidebar() {
     nav.append(d);
   }
 
-  if (model.tracks.length) {
-    nav.append(h('p', { class: 'nav-heading' }, 'Python'));
+  if (lang === 'py' && model.tracks.length) {
+    nav.append(h('p', { class: 'nav-heading' }, 'Python tracks'));
     for (const track of model.tracks) {
       const count = h('span', { class: 'pcount' }, '');
       const pbar = h('span', { class: 'pbar-fill' });
@@ -187,7 +198,7 @@ function buildSidebar() {
         h(
           'summary',
           { title: 'Python: ' + track.title },
-          h('span', { class: 'pnum' }, 'py'),
+          h('span', { class: 'pnum' }, track.id.slice(2)),
           h('span', { class: 'ptext' }, h('span', { class: 'ptitle' }, track.title), h('span', { class: 'pbar' }, pbar)),
           count
         )
@@ -213,13 +224,17 @@ function buildSidebar() {
     d.append(h('div', { class: 'nav-list' }, items.map((g) => navLink(g.path, g.title))));
     return d;
   };
-  nav.append(h('p', { class: 'nav-heading' }, 'Reference'), more('Assessments', model.assessments, 'trophy'), more('Cheatsheets', CHEATSHEETS, 'sheet'));
-  sidebar.moreEls = Array.from(nav.querySelectorAll('details')).slice(-2);
+  const refs = lang === 'py' ? [more('Cheatsheets', PY_CHEATSHEETS, 'sheet')] : [more('Assessments', model.assessments, 'trophy'), more('Cheatsheets', JS_CHEATSHEETS, 'sheet')];
+  nav.append(h('p', { class: 'nav-heading' }, 'Reference'), ...refs);
+  sidebar.moreEls = refs;
   // In the icon-only sidebar a phase icon expands the sidebar instead of opening a hidden list.
-  nav.addEventListener('click', (e) => {
-    const sum = e.target.closest('summary');
-    if (sum && collapsed()) setCollapsed(false);
-  });
+  if (!nav.dataset.wired) {
+    nav.dataset.wired = '1';
+    nav.addEventListener('click', (e) => {
+      const sum = e.target.closest('summary');
+      if (sum && collapsed()) setCollapsed(false);
+    });
+  }
 }
 
 function highlightNav(path) {
@@ -414,8 +429,8 @@ function errorView(path, message) {
 }
 
 // ---------- pages ----------
-const unitTime = (u) => (u.kind === 'topic' ? 'about ' + u.hours + ' h' : 'Read');
-const unitLabel = (u) => (u.kind === 'topic' ? 'Phase ' + u.phase.id + ' · Topic ' + u.label : 'Phase ' + u.phase.id + ' · Guide');
+const unitTime = (u) => (u.kind === 'topic' ? 'about ' + u.hours + ' h' : u.kind === 'pylesson' ? 'Lesson' : 'Read');
+const unitLabel = (u) => (u.kind === 'pylesson' ? 'Python · ' + u.track.title : u.kind === 'topic' ? 'Phase ' + u.phase.id + ' · Topic ' + u.label : 'Phase ' + u.phase.id + ' · Guide');
 
 function donut(done, inProg, total) {
   const R = 54;
@@ -427,7 +442,7 @@ function donut(done, inProg, total) {
   const pct = pctOf(done, total);
   return html(
     '<svg class="donut" viewBox="0 0 140 140" role="img" aria-label="' + pct + ' percent complete: ' + done + ' of ' + total + ' topics done">' +
-      '<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8470f"/><stop offset="1" stop-color="#f6a04b"/></linearGradient></defs>' +
+      '<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bar-a)"/><stop offset="1" style="stop-color:var(--bar-b)"/></linearGradient></defs>' +
       '<g transform="rotate(-90 70 70)" fill="none" stroke-width="16" stroke-linecap="butt">' +
       '<circle class="d-track" cx="70" cy="70" r="' + R + '"/>' +
       seg(inProg, (done / (total || 1)) * C, 'd-prog') +
@@ -436,12 +451,65 @@ function donut(done, inProg, total) {
   );
 }
 
+// ---------- language: JavaScript or Python ----------
+function syncLangUI() {
+  document.body.dataset.lang = lang;
+  for (const b of document.querySelectorAll('[data-lang-btn]')) b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang));
+}
+
+// Switch the course the sidebar and home page show. chosen = true when the learner clicked the switch.
+function applyLang(next, chosen) {
+  lang = next;
+  setLang(next, chosen);
+  buildSidebar();
+  syncLangUI();
+  refreshProgressUI();
+}
+
+// A deliberate pick: switch, then show that language's home page (the dashboard with its Continue button).
+function chooseLang(next) {
+  const changed = next !== lang;
+  if (changed) applyLang(next, true);
+  else setLang(next, true);
+  closeNav();
+  if (parseHash().path === null) renderHome();
+  else if (changed) location.hash = '#/';
+}
+
+function langButton(l, cls) {
+  const b = h('button', { type: 'button', class: cls, 'data-lang-btn': l.id, 'aria-pressed': String(l.id === lang) }, l.name);
+  b.addEventListener('click', () => chooseLang(l.id));
+  return b;
+}
+
+function langPills() {
+  return h('div', { class: 'lang-pills', role: 'group', 'aria-label': 'Language' }, LANGS.map((l) => langButton(l, 'lang-pill')));
+}
+
+// Shown on the home page until the learner picks a language once.
+function langChooser() {
+  const card = (l, text) => {
+    const b = h('button', { type: 'button', class: 'lang-card', 'data-lang-btn': l.id }, h('b', {}, l.name), h('span', {}, text));
+    b.addEventListener('click', () => chooseLang(l.id));
+    return b;
+  };
+  return h(
+    'section',
+    { class: 'card lang-choose', 'aria-labelledby': 'h-lang' },
+    h('h2', { id: 'h-lang' }, 'What do you want to learn first?'),
+    h('p', { class: 'muted' }, 'Both start from zero and run in your browser. You can switch any time from the menu or from the top of this page.'),
+    h('div', { class: 'lang-cards' }, card(LANGS[0], '79 topics with 50 practice problems each, from your first line of code to data structures and algorithms.'), card(LANGS[1], 'Seven tracks: fundamentals, DSA, backend, testing and more, with projects you build yourself.'))
+  );
+}
+
 function renderHome() {
   const main = $('#content');
   main.innerHTML = '';
   pageRefresh = null;
   document.title = SITE_NAME;
-  const units = model.units;
+  const py = lang === 'py';
+  const groups = py ? model.tracks : model.phases;
+  const units = langUnits();
   const total = units.length;
   const done = units.filter(unitDone).length;
   const inProg = units.filter((u) => !unitDone(u) && u.kind === 'topic' && store.countChecked(u.lesson) + store.countChecked(u.problems) > 0).length;
@@ -451,15 +519,17 @@ function renderHome() {
   const pct = pctOf(done, total);
 
   const wrap = h('div', { class: 'home' });
+  if (!hasChosenLang()) wrap.append(langChooser());
 
   // Hero banner
-  const headline = !total ? SITE_NAME : !done ? 'Start learning JavaScript and DSA' : !nextUnit ? 'You have finished the course' : 'Keep going, ' + pct + '% done';
+  const headline = !total ? SITE_NAME : !done ? py ? 'Start learning Python' : 'Start learning JavaScript and DSA' : !nextUnit ? 'You have finished the course' : 'Keep going, ' + pct + '% done';
   const line = nextUnit ? 'Next: ' + nextUnit.title + ' (' + unitTime(nextUnit) + ').' : SITE_TAGLINE;
   const heroBtn = nextUnit
     ? h('a', { class: 'btn light', href: routeFor(unitPath(nextUnit)) }, done ? 'Continue' : 'Start', icon('arrow', 16))
     : h('a', { class: 'btn light', href: routeFor(unitPath(units[0] || model.sequence[0])) }, 'Review the course', icon('arrow', 16));
   const last = store.getLast();
-  const lastMeta = last && last.path && model.pages.get(last.path);
+  const lastLang = last && last.path ? langOfPath(last.path) : null;
+  const lastMeta = last && last.path && (!lastLang || lastLang === lang) && model.pages.get(last.path);
   const hero = h(
     'section',
     { class: 'hero', 'aria-label': 'Continue learning' },
@@ -467,24 +537,25 @@ function renderHome() {
       'div',
       { class: 'hero-copy' },
       h('p', { class: 'hero-eyebrow' }, SITE_NAME),
+      langPills(),
       h('h1', {}, headline),
       h('p', { class: 'hero-line' }, line),
-      h('div', { class: 'hero-actions' }, heroBtn, h('a', { class: 'btn ghost-light', href: routeFor('START-HERE.md') }, 'Start-here guide')),
+      h('div', { class: 'hero-actions' }, heroBtn, py ? h('a', { class: 'btn ghost-light', href: routeFor('python/STUDY-PLAN.md') }, 'Python study plan') : h('a', { class: 'btn ghost-light', href: routeFor('START-HERE.md') }, 'Start-here guide')),
       lastMeta ? h('p', { class: 'hero-last' }, 'Last opened: ', h('a', { href: routeFor(last.path) }, lastMeta.title || last.title || last.path)) : null
     ),
     html(
       '<svg class="hero-art" viewBox="0 0 220 160" aria-hidden="true" focusable="false">' +
         '<circle cx="150" cy="70" r="62" fill="rgba(255,255,255,.14)"/><circle cx="190" cy="132" r="26" fill="rgba(255,255,255,.18)"/><circle cx="48" cy="38" r="14" fill="rgba(255,255,255,.2)"/>' +
-        '<rect x="62" y="34" width="116" height="86" rx="16" fill="#fff"/><rect x="62" y="34" width="116" height="20" rx="16" fill="#ffe3d3"/><rect x="62" y="44" width="116" height="10" fill="#ffe3d3"/>' +
-        '<circle cx="76" cy="44" r="3.5" fill="#e8470f"/><circle cx="88" cy="44" r="3.5" fill="#f6a04b"/><circle cx="100" cy="44" r="3.5" fill="#c2260f"/>' +
-        '<path d="M96 76l-14 14 14 14M144 76l14 14-14 14M126 70l-12 40" fill="none" stroke="#c2260f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        '<rect x="62" y="34" width="116" height="86" rx="16" fill="#fff"/><rect x="62" y="34" width="116" height="20" rx="16" fill="#eadbd9"/><rect x="62" y="44" width="116" height="10" fill="#eadbd9"/>' +
+        '<circle cx="76" cy="44" r="3.5" fill="#a87c7c"/><circle cx="88" cy="44" r="3.5" fill="#7e6363"/><circle cx="100" cy="44" r="3.5" fill="#503c3c"/>' +
+        '<path d="M96 76l-14 14 14 14M144 76l14 14-14 14M126 70l-12 40" fill="none" stroke="#503c3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     )
   );
   wrap.append(hero);
 
   // Progress card: one row per phase
-  const rows = h('div', { class: 'prog-rows', tabindex: '0', role: 'region', 'aria-label': 'Progress by phase' });
-  for (const phase of model.phases) {
+  const rows = h('div', { class: 'prog-rows', tabindex: '0', role: 'region', 'aria-label': py ? 'Progress by track' : 'Progress by phase' });
+  for (const phase of groups) {
     const t = phase.units.length;
     const d = phase.units.filter(unitDone).length;
     const nx = phase.units.find((u) => !unitDone(u)) || phase.units[0];
@@ -493,7 +564,7 @@ function renderHome() {
       h(
         'a',
         { class: 'prog-row', href: routeFor(nx ? unitPath(nx) : phase.readme), title: d + ' of ' + t + ' done' },
-        h('span', { class: 'num-badge' }, String(phase.id)),
+        h('span', { class: 'num-badge' }, py ? phase.id.slice(2) : String(phase.id)),
         h('span', { class: 'prog-title' }, phase.title),
         h('span', { class: 'thin-bar', role: 'presentation' }, h('i', { style: 'width:' + p + '%' })),
         h('span', { class: 'pct-pill' }, p + '%')
@@ -541,7 +612,7 @@ function renderHome() {
     'section',
     { class: 'card dash-next', 'aria-labelledby': 'h-next' },
     h('h2', { id: 'h-next' }, 'Next up'),
-    pending.length ? nextList : stateCard('empty', 'All caught up', 'Every topic is marked done. Use the search box or the phase cards to revisit anything.')
+    pending.length ? nextList : stateCard('empty', 'All caught up', 'Every ' + (py ? 'lesson' : 'topic') + ' is marked done. Use the search box or the phase cards to revisit anything.')
   );
   const aboutCard = h(
     'section',
@@ -550,9 +621,11 @@ function renderHome() {
     h(
       'p',
       {},
-      'Read each lesson, run the examples right here in your browser, and practise with fifty problems per topic. Tick the checklists as you go; your progress is saved in this browser only, and you can export it from the menu at the top right.'
+      py
+        ? 'Read each lesson, then edit and run the Python right here in your browser (the first run downloads the Python runtime, about 10 MB). Lessons that need a web server or extra libraries say so and give the command to run on your computer. Mark lessons done as you go; your progress is saved in this browser only, and you can export it from the menu at the top right.'
+        : 'Read each lesson, run the examples right here in your browser, and practise with fifty problems per topic. Tick the checklists as you go; your progress is saved in this browser only, and you can export it from the menu at the top right.'
     ),
-    h('ul', { class: 'chips' }, GUIDES.concat(CHEATSHEETS).map((g) => h('li', {}, h('a', { href: routeFor(g.path) }, g.title))))
+    h('ul', { class: 'chips' }, (py ? PY_GUIDES.concat(PY_CHEATSHEETS) : JS_GUIDES.concat(JS_CHEATSHEETS)).map((g) => h('li', {}, h('a', { href: routeFor(g.path) }, g.title))))
   );
   const ws = store.weekStats();
   const weekCard = h(
@@ -569,9 +642,10 @@ function renderHome() {
   wrap.append(h('div', { class: 'dash' }, progressCard, donutCard, nextCard, aboutCard, weekCard));
 
   // Phase cards
-  wrap.append(h('h2', { class: 'section-h' }, 'The course'));
+  wrap.append(h('h2', { class: 'section-h' }, py ? 'The Python tracks' : 'The course'));
+  if (py) wrap.append(h('p', { class: 'muted' }, 'Read, edit and run Python lessons in your browser, then build backend projects on your computer.'));
   const grid = h('div', { class: 'phases' });
-  for (const phase of model.phases) {
+  for (const phase of groups) {
     const t = phase.units.length;
     const d = phase.units.filter(unitDone).length;
     const next = phase.units.find((u) => !unitDone(u)) || phase.units[0];
@@ -581,41 +655,17 @@ function renderHome() {
       h(
         'article',
         { class: 'phase-card' },
-        h('div', { class: 'pc-top' }, h('span', { class: 'num-badge' }, String(phase.id)), h('span', { class: 'pct-pill' }, p + '%')),
+        h('div', { class: 'pc-top' }, h('span', { class: 'num-badge' }, py ? phase.id.slice(2) : String(phase.id)), h('span', { class: 'pct-pill' }, p + '%')),
         h('h3', {}, phase.title),
         h('p', { class: 'why' }, phase.why),
         t ? h('div', { class: 'thin-bar', role: 'presentation' }, h('i', { style: 'width:' + p + '%' })) : null,
-        h('p', { class: 'muted pc-count' }, t ? d + ' of ' + t + (phase.type === 'orientation' ? ' lessons' : ' topics') + ' done' : 'Overview'),
-        h('a', { class: 'btn primary', href: routeFor(next ? unitPath(next) : phase.readme), 'aria-label': label + ' phase ' + phase.id + ': ' + phase.title }, label)
+        h('p', { class: 'muted pc-count' }, t ? d + ' of ' + t + (py || phase.type === 'orientation' ? ' lessons' : ' topics') + ' done' : 'Overview'),
+        h('a', { class: 'btn primary', href: routeFor(next ? unitPath(next) : phase.readme), 'aria-label': label + (py ? ' Python track ' : ' phase ') + phase.id + ': ' + phase.title }, label)
       )
     );
   }
   wrap.append(grid);
 
-  if (model.tracks.length) {
-    wrap.append(h('h2', { class: 'section-h' }, 'Python tracks'), h('p', { class: 'muted' }, 'Read, edit and run Python lessons in your browser, then build backend projects on your computer.'));
-    const pyGrid = h('div', { class: 'phases' });
-    for (const track of model.tracks) {
-      const t = track.units.length;
-      const d = track.units.filter(unitDone).length;
-      const next = track.units.find((u) => !unitDone(u)) || track.units[0];
-      const label = d === 0 ? 'Start' : d === t ? 'Review' : 'Continue';
-      const p = pctOf(d, t);
-      pyGrid.append(
-        h(
-          'article',
-          { class: 'phase-card' },
-          h('div', { class: 'pc-top' }, h('span', { class: 'num-badge' }, 'py'), h('span', { class: 'pct-pill' }, p + '%')),
-          h('h3', {}, track.title),
-          h('p', { class: 'why' }, track.why),
-          h('div', { class: 'thin-bar', role: 'presentation' }, h('i', { style: 'width:' + p + '%' })),
-          h('p', { class: 'muted pc-count' }, d + ' of ' + t + ' lessons done'),
-          h('a', { class: 'btn primary', href: routeFor(next ? unitPath(next) : track.readme), 'aria-label': label + ' Python track: ' + track.title }, label)
-        )
-      );
-    }
-    wrap.append(pyGrid);
-  }
   main.append(wrap, footer());
   highlightNav(null);
   currentPath = null;
@@ -712,7 +762,8 @@ async function renderMarkdown(path, meta, token) {
   if (pn) main.append(pn);
   main.append(footer());
   const h1 = article.querySelector('h1');
-  document.title = (h1 ? h1.textContent : (meta && meta.title) || path) + ' · ' + SITE_NAME;
+  const pageTitle = h1 ? h1.textContent : (meta && meta.title) || path;
+  document.title = pageTitle === SITE_NAME ? SITE_NAME : pageTitle + ' · ' + SITE_NAME;
   return h1 ? h1.textContent : meta && meta.title;
 }
 
@@ -737,6 +788,8 @@ let firstRender = true;
 async function render(force) {
   const token = ++navToken;
   const { path, anchor } = parseHash();
+  const pageLang = path ? langOfPath(path) : null;
+  if (pageLang && pageLang !== lang) applyLang(pageLang, false);
   closeNav();
   closeMenu();
   $('#content').classList.toggle('wide', path === null);
@@ -799,6 +852,21 @@ function closeMenu() {
 // ---------- collapsible sidebar (desktop only; phones use the drawer) ----------
 const COLLAPSE_KEY = 'jsdsa.sidebar';
 const collapsed = () => document.body.classList.contains('nav-collapsed');
+const DESKTOP_QUERY = '(min-width: 801px)';
+const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
+function syncMenuButton() {
+  const b = $('#menu-btn');
+  if (!b) return;
+  if (isDesktop()) {
+    b.setAttribute('aria-label', collapsed() ? 'Expand sidebar' : 'Collapse sidebar');
+    b.setAttribute('aria-expanded', String(!collapsed()));
+    b.title = (collapsed() ? 'Expand sidebar' : 'Collapse sidebar') + ' ( [ )';
+  } else {
+    b.setAttribute('aria-label', 'Open navigation menu');
+    b.setAttribute('aria-expanded', String(document.body.classList.contains('nav-open')));
+    b.removeAttribute('title');
+  }
+}
 function applyCollapsed() {
   let v = false;
   try {
@@ -817,6 +885,7 @@ function setCollapsed(v, noSave) {
     b.title = v ? 'Expand sidebar' : 'Collapse sidebar';
     b.replaceChildren(icon(v ? 'chevrons-right' : 'chevrons-left', 18));
   }
+  syncMenuButton();
   if (noSave) return;
   try {
     localStorage.setItem(COLLAPSE_KEY, v ? 'collapsed' : 'expanded');
@@ -837,7 +906,16 @@ function downloadProgress() {
 
 function setupHeader() {
   $('#site-name').textContent = SITE_NAME;
-  $('#menu-btn').addEventListener('click', () => (document.body.classList.contains('nav-open') ? closeNav() : openNav()));
+  // On a phone the menu button opens the drawer; on a desktop it folds the sidebar to icons and back.
+  $('#menu-btn').addEventListener('click', () => {
+    if (isDesktop()) setCollapsed(!collapsed());
+    else document.body.classList.contains('nav-open') ? closeNav() : openNav();
+  });
+  window.matchMedia(DESKTOP_QUERY).addEventListener('change', syncMenuButton);
+  $('#lang-switch').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lang-btn]');
+    if (b) chooseLang(b.dataset.langBtn);
+  });
   $('#backdrop').addEventListener('click', closeNav);
   $('#collapse-btn').addEventListener('click', () => setCollapsed(!collapsed()));
   $('#nav').addEventListener('click', (e) => {
@@ -858,6 +936,9 @@ function setupHeader() {
     if (!e.target.closest('#progress-menu') && !e.target.closest('#progress-btn')) closeMenu();
   });
   document.addEventListener('keydown', (e) => {
+    const el = document.activeElement;
+    const typing = el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
+    if (e.key === '[' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && isDesktop()) setCollapsed(!collapsed());
     if (e.key === 'Escape') {
       closeNav();
       if (!$('#progress-menu').hidden) {
@@ -917,6 +998,8 @@ async function start() {
     return;
   }
   buildSidebar();
+  syncLangUI();
+  syncMenuButton();
   setupSearch(model);
   store.onChange(refreshProgressUI);
   window.addEventListener('hashchange', () => render(false));

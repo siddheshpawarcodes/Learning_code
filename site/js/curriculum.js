@@ -8,20 +8,27 @@ function titleFromFile(file) {
   return base.charAt(0).toUpperCase() + base.slice(1);
 }
 
-export const GUIDES = [
+// Guides and cheat sheets are listed per language: the sidebar and the home page show only the ones for the
+// language the learner picked. GUIDES and CHEATSHEETS hold both, for search and for the page-title lookup.
+export const JS_GUIDES = [
   { path: 'START-HERE.md', title: 'Start here' },
   { path: 'STUDY-PLAN.md', title: 'Study plan' },
   { path: 'LEARNING-ROADMAP.md', title: 'Learning roadmap' },
-  { path: 'python/STUDY-PLAN.md', title: 'Python study plan' },
   { path: 'README.md', title: 'Course overview' },
 ];
+export const PY_GUIDES = [
+  { path: 'python/STUDY-PLAN.md', title: 'Python study plan' },
+  { path: 'python/README.md', title: 'Python overview' },
+];
+export const GUIDES = JS_GUIDES.concat(PY_GUIDES);
 
-export const CHEATSHEETS = [
+export const JS_CHEATSHEETS = [
   { path: 'cheatsheets/javascript-reference.md', title: 'JavaScript reference' },
   { path: 'cheatsheets/dsa-patterns.md', title: 'DSA patterns' },
   { path: 'cheatsheets/complexity-reference.md', title: 'Complexity reference' },
-  { path: 'cheatsheets/python-reference.md', title: 'Python reference' },
 ];
+export const PY_CHEATSHEETS = [{ path: 'cheatsheets/python-reference.md', title: 'Python reference' }];
+export const CHEATSHEETS = JS_CHEATSHEETS.concat(PY_CHEATSHEETS);
 
 export async function loadModel() {
   const res = await fetch('curriculum.json');

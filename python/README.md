@@ -38,7 +38,7 @@ The DSA lessons are Python versions of ideas the JavaScript course teaches in de
 
 ## On the website
 
-Every track is in the site's sidebar under **Python**. Lessons marked as runnable open in an editor: change anything, press **Run** (or Ctrl+Enter / Cmd+Enter) and the output appears underneath, with errors shown as a real Python traceback and the failing line highlighted. Nothing is installed and nothing leaves your browser; the first run downloads the Python runtime (about 10 MB, then cached). Lessons that need threads, password hashing, installed libraries or a terminal are shown read-only, with the exact command to run them on your computer.
+Pick **Python** with the language switch at the top of the sidebar (or on the home page) and the site shows the Python tracks instead of the JavaScript phases: the sidebar, the home page, your progress counts and the guides all follow your choice. Opening a Python link switches to Python by itself. Lessons marked as runnable open in an editor: change anything, press **Run** (or Ctrl+Enter / Cmd+Enter) and the output appears underneath, with errors shown as a real Python traceback and the failing line highlighted. Nothing is installed and nothing leaves your browser; the first run downloads the Python runtime (about 10 MB, then cached). Lessons that need threads, password hashing, installed libraries or a terminal are shown read-only, with the exact command to run them on your computer.
 
 ## On your computer
 

@@ -1,8 +1,8 @@
 // In-browser code runner: Run buttons on ```js blocks and editable "Starter code" areas.
-import { workerMain } from './worker-source.js?v=20261217';
-import { RUN_TIMEOUT_MS, PY_RUN_TIMEOUT_MS, PYODIDE_BASE, PYODIDE_SRI } from './config.js?v=20261217';
-import { pyWorkerMain } from './py-worker-source.js?v=20261217';
-import * as store from './store.js?v=20261217';
+import { workerMain } from './worker-source.js?v=20261219';
+import { RUN_TIMEOUT_MS, PY_RUN_TIMEOUT_MS, PYODIDE_BASE, PYODIDE_SRI } from './config.js?v=20261219';
+import { pyWorkerMain } from './py-worker-source.js?v=20261219';
+import * as store from './store.js?v=20261219';
 
 // The console-style styles live in their own stylesheet, added to the page once.
 if (typeof document !== 'undefined' && !document.querySelector('link[data-runner-css]')) {

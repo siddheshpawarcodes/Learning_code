@@ -16,14 +16,14 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8470f'/%3E%3Cpath d='M11 10l-6 6 6 6M21 10l6 6-6 6' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237e6363'/%3E%3Cpath d='M11 10l-6 6 6 6M21 10l6 6-6 6' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="site/css/style.css?v=20261217">
+  <link rel="stylesheet" href="site/css/style.css?v=20261219">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous" defer></script>
-  <script type="module" src="site/js/app.js?v=20261217"></script>
+  <script type="module" src="site/js/app.js?v=20261219"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -33,11 +33,15 @@
         <a class="brand" href="#/" aria-label="Home">
           <svg class="logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
             <rect width="40" height="40" rx="12" fill="#fff"/>
-            <path d="M16 13l-7 7 7 7M24 13l7 7-7 7M21.5 11l-3 18" fill="none" stroke="#c2260f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 13l-7 7 7 7M24 13l7 7-7 7M21.5 11l-3 18" fill="none" stroke="#503c3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span id="site-name" class="brand-name">CommitAndCry</span>
         </a>
         <button id="collapse-btn" class="side-collapse" type="button" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"></button>
+      </div>
+      <div id="lang-switch" class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="js" aria-pressed="true" title="JavaScript"><span class="lbl">JavaScript</span><span class="abbr" aria-hidden="true">JS</span></button>
+        <button type="button" data-lang-btn="py" aria-pressed="false" title="Python"><span class="lbl">Python</span><span class="abbr" aria-hidden="true">Py</span></button>
       </div>
       <nav id="nav" class="nav" aria-label="Course contents"><p class="nav-loading">Loading...</p></nav>
       <div id="overall" class="side-progress" role="img" aria-label="Overall progress">

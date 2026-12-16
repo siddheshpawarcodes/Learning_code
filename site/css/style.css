@@ -1,35 +1,40 @@
 /* ---------------------------------------------------------------------------
    Theme tokens. Light is the default; dark overrides under [data-theme="dark"].
-   Accent family: deep red #b3001b to orange-red #e8470f, orange #f26a1b,
-   and #c2410c for small text and buttons on white (contrast 5:1).
+   Palette (colorhunt.co/palette/3e3232503c3c7e6363a87c7c):
+     #3E3232 darkest brown, #503C3C, #7E6363, #A87C7C dusty rose.
+   White text sits on #7E6363 or darker (5.4:1), so buttons use #7E6363 and #A87C7C is
+   kept for bars, focus rings and accents that carry no small text.
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
-  --page: #ebe4df;
-  --bg: #f7f4f1;
+  --page: #efe8e6;
+  --bg: #f7f3f2;
   --card: #ffffff;
-  --surface: #faf7f5;
-  --surface-2: #f2ece8;
-  --border: #ebe3dd;
-  --track: #f3e5dc;
-  --text: #2b2320;
-  --muted: #6a5e57;
-  --accent: #f26a1b;
-  --accent-solid: #c2410c;
-  --accent-solid-hover: #a8370a;
-  --accent-text: #b23a0a;
-  --accent-bg: rgba(242, 106, 27, 0.12);
+  --surface: #faf6f5;
+  --surface-2: #f1e9e8;
+  --border: #e6dad8;
+  --track: #ebdddb;
+  --text: #3e3232;
+  --muted: #725959;
+  --accent: #a87c7c;
+  --accent-solid: #7e6363;
+  --accent-solid-hover: #503c3c;
+  --accent-text: #7e6363;
+  --accent-bg: rgba(168, 124, 124, 0.16);
+  --bar-a: #7e6363;
+  --bar-b: #a87c7c;
+  --prog-tint: #dcc6c4;
   --green: #187233;
   --green-bg: rgba(26, 127, 55, 0.1);
   --red: #c4202c;
   --red-bg: rgba(207, 34, 46, 0.08);
   --amber: #8a5d00;
   --amber-bg: rgba(154, 103, 0, 0.1);
-  --code-bg: #fbf8f6;
-  --shadow: 0 6px 22px rgba(90, 40, 15, 0.07);
-  --shadow-lg: 0 14px 40px rgba(90, 40, 15, 0.18);
-  --side-grad: linear-gradient(175deg, #b3001b 0%, #bd1d12 52%, #b8330a 100%);
-  --hero-grad: linear-gradient(115deg, #b3001b 0%, #bd290f 55%, #b8330a 100%);
+  --code-bg: #faf6f5;
+  --shadow: 0 6px 22px rgba(62, 50, 50, 0.08);
+  --shadow-lg: 0 14px 40px rgba(62, 50, 50, 0.2);
+  --side-grad: linear-gradient(175deg, #3e3232 0%, #503c3c 58%, #664e4e 100%);
+  --hero-grad: linear-gradient(115deg, #3e3232 0%, #503c3c 52%, #7e6363 100%);
   --tok-keyword: #cf222e;
   --tok-string: #0a3069;
   --tok-number: #0550ae;
@@ -45,31 +50,34 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #0d0a09;
-  --bg: #171211;
-  --card: #231b19;
-  --surface: #1d1614;
-  --surface-2: #2c2220;
-  --border: #382c29;
-  --track: #3a2c27;
-  --text: #f4ebe6;
-  --muted: #b9a9a0;
-  --accent: #f26a1b;
-  --accent-solid: #c2410c;
-  --accent-solid-hover: #a8370a;
-  --accent-text: #ff9a62;
-  --accent-bg: rgba(242, 106, 27, 0.18);
+  --page: #1c1515;
+  --bg: #251d1d;
+  --card: #302626;
+  --surface: #2a2121;
+  --surface-2: #3e3232;
+  --border: #503c3c;
+  --track: #503c3c;
+  --text: #f3eae8;
+  --muted: #c9b5b3;
+  --accent: #a87c7c;
+  --accent-solid: #7e6363;
+  --accent-solid-hover: #6b5252;
+  --accent-text: #ddb9b9;
+  --accent-bg: rgba(168, 124, 124, 0.22);
+  --bar-a: #a87c7c;
+  --bar-b: #ddb9b9;
+  --prog-tint: #7e6363;
   --green: #3fb950;
   --green-bg: rgba(63, 185, 80, 0.15);
   --red: #ff7b72;
   --red-bg: rgba(248, 81, 73, 0.14);
   --amber: #e3b341;
   --amber-bg: rgba(210, 153, 34, 0.16);
-  --code-bg: #1b1514;
+  --code-bg: #251d1d;
   --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
-  --side-grad: linear-gradient(175deg, #5b0a14 0%, #7d160e 55%, #a1300d 100%);
-  --hero-grad: linear-gradient(115deg, #6b0c17 0%, #98200f 55%, #b0340c 100%);
+  --side-grad: linear-gradient(175deg, #2a2121 0%, #3e3232 55%, #503c3c 100%);
+  --hero-grad: linear-gradient(115deg, #3e3232 0%, #503c3c 52%, #7e6363 100%);
   --tok-keyword: #ff7b72;
   --tok-string: #a5d6ff;
   --tok-number: #79c0ff;
@@ -510,7 +518,7 @@ a {
   border-color: var(--accent);
 }
 #menu-btn {
-  display: none;
+  display: inline-grid; /* folds the sidebar on a desktop, opens the drawer on a phone */
 }
 #theme-btn .i-moon,
 #theme-btn[data-mode='light'] .i-sun {
@@ -722,7 +730,7 @@ a {
 .thin-bar i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #e8470f, #f6a04b);
+  background: linear-gradient(90deg, var(--bar-a), var(--bar-b));
   border-radius: 3px;
   transition: width 0.3s;
 }
@@ -858,7 +866,7 @@ a {
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, #e8470f, #f6a04b);
+  background: linear-gradient(90deg, var(--bar-a), var(--bar-b));
   border-radius: 3px;
   transition: width 0.3s;
 }
@@ -904,10 +912,10 @@ a {
 .btn.light {
   background: #fff;
   border-color: #fff;
-  color: #a30018;
+  color: #3e3232;
 }
 .btn.light:hover {
-  background: #ffece3;
+  background: #efe3e1;
 }
 .btn.ghost-light {
   background: transparent;
@@ -1481,7 +1489,7 @@ a {
   stroke: url(#dg);
 }
 .d-prog {
-  stroke: #f8bf98;
+  stroke: var(--prog-tint);
 }
 .d-pct {
   font: 700 26px var(--font);
@@ -1522,10 +1530,10 @@ a {
   flex: none;
 }
 .dot.d-done {
-  background: linear-gradient(135deg, #e8470f, #f6a04b);
+  background: linear-gradient(135deg, var(--bar-a), var(--bar-b));
 }
 .dot.d-prog {
-  background: #f8bf98;
+  background: var(--prog-tint);
 }
 .dot.d-rest {
   background: var(--track);
@@ -1908,4 +1916,138 @@ a {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* ---------- language switch (JavaScript or Python) ---------- */
+.lang-switch {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  margin: 0 14px 8px;
+  padding: 4px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.lang-switch button {
+  appearance: none;
+  flex: 1;
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.lang-switch button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.lang-switch button[aria-pressed='true'] {
+  background: #fff;
+  color: #3e3232;
+}
+.lang-switch .abbr {
+  display: none;
+}
+@media (min-width: 801px) {
+  body.nav-collapsed .lang-switch {
+    flex-direction: column;
+    margin: 0 8px 6px;
+  }
+  body.nav-collapsed .lang-switch .lbl {
+    display: none;
+  }
+  body.nav-collapsed .lang-switch .abbr {
+    display: inline;
+  }
+  body.nav-collapsed .nav-tools {
+    display: none;
+  }
+}
+.nav-tools {
+  padding: 0 16px 6px;
+}
+.nav-tool {
+  appearance: none;
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.nav-tool:hover {
+  color: #fff;
+}
+
+/* the same choice on the home page */
+.lang-pills {
+  display: inline-flex;
+  gap: 6px;
+  margin: 2px 0 10px;
+}
+.lang-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 5px 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.lang-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.lang-pill[aria-pressed='true'] {
+  background: #fff;
+  color: #3e3232;
+  border-color: #fff;
+}
+.hero :focus-visible {
+  outline-color: #fff;
+}
+.lang-choose {
+  margin-bottom: 18px;
+}
+.lang-choose h2 {
+  margin: 0 0 6px;
+}
+.lang-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.lang-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 2px solid var(--border, #e3d6cf);
+  background: var(--surface, #fff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.lang-card b {
+  font-size: 18px;
+}
+.lang-card span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted, #6b5b53);
+}
+.lang-card:hover {
+  border-color: var(--accent, #a87c7c);
 }
