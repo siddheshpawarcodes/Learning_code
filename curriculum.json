@@ -615,6 +615,11 @@
           "file": "07_trees_and_binary_trees.py",
           "title": "Trees and binary trees: 50 problems",
           "for": "05-data-structures/07-trees-and-binary-trees"
+        },
+        {
+          "file": "08_binary_search_trees.py",
+          "title": "Binary search trees: 50 problems",
+          "for": "05-data-structures/08-binary-search-trees"
         }
       ]
     }
