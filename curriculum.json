@@ -683,6 +683,11 @@
           "file": "05_merge_sort.py",
           "title": "Merge sort: 50 problems",
           "for": "06-searching-and-sorting/05-merge-sort"
+        },
+        {
+          "file": "06_quicksort.py",
+          "title": "Quicksort: 50 problems",
+          "for": "06-searching-and-sorting/06-quicksort"
         }
       ]
     }
