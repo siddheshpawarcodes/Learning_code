@@ -630,6 +630,11 @@
           "file": "10_graph_fundamentals.py",
           "title": "Graph fundamentals: 50 problems",
           "for": "05-data-structures/10-graph-fundamentals"
+        },
+        {
+          "file": "11_choosing_data_structures.py",
+          "title": "Choosing data structures: 50 problems",
+          "for": "05-data-structures/11-choosing-data-structures"
         }
       ]
     }
