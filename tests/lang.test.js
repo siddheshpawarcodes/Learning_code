@@ -62,3 +62,9 @@ test('javascript/ pages belong to the JavaScript language', async () => {
   assert.equal(langOfPath('javascript/README.md'), 'js');
   assert.equal(langOfPath('javascript/02-async-javascript/02_promises.js'), 'js');
 });
+
+test('problem sets are shared pages: opening one never switches the language', async () => {
+  const { langOfPath } = await load();
+  assert.equal(langOfPath('05-data-structures/04-stacks/problems.md'), null);
+  assert.equal(langOfPath('05-data-structures/04-stacks/lesson.md'), 'js');
+});

@@ -108,6 +108,7 @@ export async function loadModel() {
   const tracks = [];
   const pyUnits = [];
   const jsTrackUnits = [];
+  const solutionsByTopic = new Map(); // topic folder -> the Python solutions item for it
   for (const t of manifest.tracks || []) {
     const lang = t.lang === 'js' ? 'js' : 'py';
     const track = { id: t.id, dir: t.dir, title: t.title, why: t.why || '', lang, readme: t.dir + '/README.md', items: [], units: [] };
@@ -125,7 +126,9 @@ export async function loadModel() {
         label: pad(track.items.length + 1),
         run: isCode ? (raw && raw.run === 'local' ? 'local' : 'browser') : null,
         why: (raw && raw.why) || '',
+        forTopic: (raw && raw.for) || '', // a solutions file names the course topic whose problems it answers
       };
+      if (item.forTopic) solutionsByTopic.set(item.forTopic, item);
       track.items.push(item);
       track.units.push(item);
       (lang === 'js' ? jsTrackUnits : pyUnits).push(item);
@@ -147,7 +150,7 @@ export async function loadModel() {
   // What each language counts as its course: JavaScript is the topics and guides plus its tracks; Python is its tracks.
   const unitsByLang = { js: units.concat(jsTrackUnits), py: pyUnits };
   const trackUnits = pyUnits.concat(jsTrackUnits);
-  return { manifest, phases, topics, pages, sequence, units, assessments, tracks, pyUnits, jsTrackUnits, trackUnits, unitsByLang };
+  return { manifest, phases, topics, pages, sequence, units, assessments, tracks, pyUnits, jsTrackUnits, trackUnits, unitsByLang, solutionsByTopic };
 }
 
 // Which sequence entry (topic or guide) a path belongs to, if any.

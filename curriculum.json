@@ -589,6 +589,19 @@
           "title": "Solution: URL shortener"
         }
       ]
+    },
+    {
+      "id": "py7",
+      "dir": "python/07-solutions-data-structures",
+      "title": "Solutions: data structures",
+      "why": "Python approach and solution for every practice problem of the data-structure topics. Solve in JavaScript or Python, then compare.",
+      "items": [
+        {
+          "file": "04_stacks.py",
+          "title": "Stacks: 50 problems",
+          "for": "05-data-structures/04-stacks"
+        }
+      ]
     }
   ]
 }

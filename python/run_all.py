@@ -104,7 +104,7 @@ def run_project_pair(starter):
 def main():
     require = "--require-api" in sys.argv
     # only the numbered lesson files (not the projects), and not the build-it-yourself starters
-    lessons = sorted(p for p in ROOT.glob("0*-*/0*_*.py") if p.parent.name != BUILD_DIR)
+    lessons = sorted(p for p in ROOT.glob("[0-9][0-9]-*/[0-9][0-9]_*.py") if p.parent.name != BUILD_DIR)
     results = [run_lesson(path, require) for path in lessons]
     results += [run_project_pair(path) for path in sorted((ROOT / BUILD_DIR).glob("0*_*.py"))]
     results += [run_pytest_project(folder, needs, require) for folder, needs in PYTEST_PROJECTS]

@@ -1,0 +1,27 @@
+# Track 7: Solutions to the data-structure problems (Python)
+
+The JavaScript course has 50 practice problems for every topic. The ideas are the same in any language, so you can
+solve those problems in **JavaScript or Python, whichever you like**. This track is the Python side: for each topic it
+gives you the **approach** and a **solution** for all 50 problems, in one file that runs in your browser and checks itself.
+
+## How to use it
+
+1. Open the topic's problem page (the table below links to it) and read a problem.
+2. Solve it yourself. Under the JavaScript starter code there is a Python stub, so you can start in Python in one click.
+3. Only then open the solutions file and compare. Read the **Approach** line first: if your idea was different but
+   correct, that is fine, and seeing a second way is the point.
+4. Run the whole file with the Run button, or on your computer with `python3 04_stacks.py`. It prints `OK` last.
+
+Names follow one rule: `reverseWithStack` in the problem is `reverse_with_stack` here. `undefined` is `None`, a thrown
+`RangeError` is a raised `IndexError`, and arrays are lists. Each file starts with a Python version of the "Stack kit"
+(or Queue kit, and so on) that the problems use.
+
+## Topics
+
+| # | Topic | Problems | Python solutions |
+|---|---|---|---|
+| 4 | Stacks | [50 problems](../../05-data-structures/04-stacks/problems.md) | [04_stacks.py](04_stacks.py) |
+
+More topics are added one at a time, in the order of the course.
+
+**Next:** [Python DSA lessons](../02-dsa-in-python/README.md) or [Build it yourself](../06-build-it-yourself/README.md).

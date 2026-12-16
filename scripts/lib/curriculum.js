@@ -96,6 +96,7 @@ function checkTracks(manifest) {
       files.add(file);
       const run = typeof item === 'string' ? undefined : item.run;
       if (run !== undefined && run !== 'browser' && run !== 'local') problems.push(label + ' item "' + file + '" has run "' + run + '" (use "browser" or "local")');
+      if (typeof item === 'object' && item.for !== undefined && typeof item.for !== 'string') problems.push(label + ' item "' + file + '" has a "for" that is not a topic folder name');
       if (run === 'local' && !item.why) problems.push(label + ' item "' + file + '" runs locally, so it needs a "why" the site can show');
     }
   }

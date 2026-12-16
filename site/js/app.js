@@ -736,6 +736,7 @@ async function renderCode(path, meta, token) {
   const jsLocal = !isPy && trackItem && trackItem.run === 'local'; // a track's JavaScript file that needs Node, a terminal or a browser tab
   const jsEdit = !isPy && trackItem && trackItem.run === 'browser'; // a track's JavaScript lesson: editable, runs in the page
   article.append(h('h1', {}, name));
+  if (trackItem && trackItem.forTopic) article.append(h('p', { class: 'muted' }, 'Try the problems first, in JavaScript or Python: ', h('a', { href: routeFor(trackItem.forTopic + '/problems.md') }, 'open the problem statements'), '.'));
   if (jsLocal) {
     const why = trackItem.why || 'It needs Node.js features the in-page runner does not have.';
     article.append(h('p', { class: 'notice' }, 'This file does not run in the browser. ' + why + ' Run it on your computer: ', h('code', {}, 'node ' + name), ' (inside its folder), or ', rawLink, '.'));
@@ -762,6 +763,18 @@ async function renderCode(path, meta, token) {
   document.title = name + ' · ' + SITE_NAME;
 }
 
+// On a problem page: the learner may solve in either language, and may jump to the Python approach and solutions.
+function languageBanner(path) {
+  const sol = model.solutionsByTopic.get(path.replace(/\/problems\.md$/, ''));
+  return h(
+    'p',
+    { class: 'notice lang-free' },
+    h('b', {}, 'Solve it in JavaScript or Python, your choice. '),
+    'The ideas are the same. Each problem has JavaScript starter code, with a Python stub folded under it. Problems that use a "kit" (a Stack, a Queue...) have its Python version at the top of the solutions file. ',
+    sol ? h('span', {}, 'Python approach and solutions for this topic: ', h('a', { href: routeFor(sol.path) }, sol.title), '.') : 'Python approaches and solutions for this topic are being written.'
+  );
+}
+
 async function renderMarkdown(path, meta, token) {
   const main = $('#content');
   const res = await fetchText(path);
@@ -781,7 +794,13 @@ async function renderMarkdown(path, meta, token) {
   }
   const article = h('article', { class: 'md', id: 'article' });
   main.append(article);
-  if (path.endsWith('/problems.md') && isProblemSet(res.text)) renderProblems(article, res.text, path);
+  if (path.endsWith('/problems.md') && isProblemSet(res.text)) {
+    renderProblems(article, res.text, path);
+    const banner = languageBanner(path);
+    const title = article.querySelector('h1');
+    if (title) title.after(banner);
+    else article.prepend(banner);
+  }
   else renderDocument(article, res.text, path);
   const pn = pageNav(path);
   if (pn) main.append(pn);

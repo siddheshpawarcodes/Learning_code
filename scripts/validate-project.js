@@ -784,6 +784,9 @@ function validateProject(ctx) {
       if (!exists(path.join(ctx.root, track.dir, name))) {
         report.error('project', track.dir + '/' + name, 1, 'track file is missing');
       }
+      if (typeof item === 'object' && item.for && !exists(path.join(ctx.root, item.for, 'problems.md'))) {
+        report.error('project', track.dir + '/' + name, 1, 'solutions file names "' + item.for + '" but that topic has no problems.md');
+      }
     }
   }
   // Tests folder.

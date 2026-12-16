@@ -11,6 +11,7 @@ Seven tracks that sit beside the JavaScript course. Same teaching style: plain-E
 | 4. Industry skills (testing, typing, logging, CLI, Git) | [04-industry-skills](04-industry-skills/) | 4 | pytest for lesson 1 |
 | 5. Python in depth (decorators, generators, the object model, profiling, packages) | [05-python-in-depth](05-python-in-depth/) | 5 | No |
 | 6. Build it yourself (seven projects with checks, and solutions) | [06-build-it-yourself](06-build-it-yourself/) | 7 | No |
+| 7. Solutions: data structures (Python approach and solution for every practice problem of a topic) | [07-solutions-data-structures](07-solutions-data-structures/) | 1 so far | No |
 
 ## How every lesson works
 

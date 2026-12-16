@@ -1,4 +1,5 @@
 // In-browser code runner: Run buttons on ```js blocks and editable "Starter code" areas.
+import { pythonStub } from './pystub.js?v=20261221';
 import { workerMain } from './worker-source.js?v=20261221';
 import { RUN_TIMEOUT_MS, PY_RUN_TIMEOUT_MS, PYODIDE_BASE, PYODIDE_SRI } from './config.js?v=20261221';
 import { pyWorkerMain } from './py-worker-source.js?v=20261221';
@@ -808,11 +809,25 @@ export function decorateCode(root, ctx) {
       continue;
     }
 
-    // "Starter code" list item -> editable area
+    // "Starter code" list item -> editable area, with a Python stub of the same problem folded under it
     const li = isJs ? pre.closest('li') : null;
     const label = li && li.querySelector('strong');
     if (label && /^starter code/i.test(label.textContent.trim())) {
-      buildEditor(pre, codeEl.textContent.replace(/\n$/, ''), ctx.path + '|' + ctx.key);
+      const starter = codeEl.textContent.replace(/\n$/, '');
+      const stub = pythonStub(starter);
+      if (stub) {
+        const det = el('details', 'py-stub');
+        det.appendChild(el('summary', '', 'Prefer Python? Solve this problem in Python instead'));
+        const stubPre = document.createElement('pre');
+        const stubCode = document.createElement('code');
+        stubCode.className = 'language-python';
+        stubCode.textContent = stub.replace(/\n$/, '');
+        stubPre.appendChild(stubCode);
+        det.appendChild(stubPre);
+        pre.after(det);
+        buildEditor(stubPre, stub.replace(/\n$/, ''), ctx.path + '|' + ctx.key + '|py', { py: { name: 'solution.py' } });
+      }
+      buildEditor(pre, starter, ctx.path + '|' + ctx.key);
       continue;
     }
     buildBlock(pre, lang, isJs ? 'js' : false);
