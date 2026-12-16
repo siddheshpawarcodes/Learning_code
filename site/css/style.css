@@ -1,40 +1,41 @@
 /* ---------------------------------------------------------------------------
    Theme tokens. Light is the default; dark overrides under [data-theme="dark"].
-   Palette (colorhunt.co/palette/3e3232503c3c7e6363a87c7c):
-     #3E3232 darkest brown, #503C3C, #7E6363, #A87C7C dusty rose.
-   White text sits on #7E6363 or darker (5.4:1), so buttons use #7E6363 and #A87C7C is
-   kept for bars, focus rings and accents that carry no small text.
+   Palette (colorhunt.co/palette/607456eee0ccba6a4c7b2525):
+     #607456 sage, #EEE0CC cream, #BA6A4C terracotta, #7B2525 burgundy.
+   Burgundy is the brand colour (sidebar, hero, buttons, links: white on it is 9.9:1).
+   Sage means progress and "done" (white on it is 5.1:1). Terracotta is for accents that carry
+   no small text (focus rings, bars, dots: it is only 4:1 against white). Cream is the paper.
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
-  --page: #efe8e6;
-  --bg: #f7f3f2;
-  --card: #ffffff;
-  --surface: #faf6f5;
-  --surface-2: #f1e9e8;
-  --border: #e6dad8;
-  --track: #ebdddb;
-  --text: #3e3232;
-  --muted: #725959;
-  --accent: #a87c7c;
-  --accent-solid: #7e6363;
-  --accent-solid-hover: #503c3c;
-  --accent-text: #7e6363;
-  --accent-bg: rgba(168, 124, 124, 0.16);
-  --bar-a: #7e6363;
-  --bar-b: #a87c7c;
-  --prog-tint: #dcc6c4;
-  --green: #187233;
-  --green-bg: rgba(26, 127, 55, 0.1);
+  --page: #eee0cc;
+  --bg: #f7f0e4;
+  --card: #fffdf9;
+  --surface: #faf4ea;
+  --surface-2: #f3e9d9;
+  --border: #e3d4bd;
+  --track: #e8d9c0;
+  --text: #2e2420;
+  --muted: #6b5a4e;
+  --accent: #ba6a4c;
+  --accent-solid: #7b2525;
+  --accent-solid-hover: #5e1b1b;
+  --accent-text: #7b2525;
+  --accent-bg: rgba(186, 106, 76, 0.14);
+  --bar-a: #607456;
+  --bar-b: #8ea17f;
+  --prog-tint: #e7c3b4;
+  --green: #607456;
+  --green-bg: rgba(96, 116, 86, 0.14);
   --red: #c4202c;
   --red-bg: rgba(207, 34, 46, 0.08);
   --amber: #8a5d00;
   --amber-bg: rgba(154, 103, 0, 0.1);
-  --code-bg: #faf6f5;
-  --shadow: 0 6px 22px rgba(62, 50, 50, 0.08);
-  --shadow-lg: 0 14px 40px rgba(62, 50, 50, 0.2);
-  --side-grad: linear-gradient(175deg, #3e3232 0%, #503c3c 58%, #664e4e 100%);
-  --hero-grad: linear-gradient(115deg, #3e3232 0%, #503c3c 52%, #7e6363 100%);
+  --code-bg: #faf4ea;
+  --shadow: 0 6px 22px rgba(80, 40, 20, 0.09);
+  --shadow-lg: 0 14px 40px rgba(80, 40, 20, 0.22);
+  --side-grad: linear-gradient(175deg, #7b2525 0%, #6c2020 55%, #571919 100%);
+  --hero-grad: linear-gradient(115deg, #7b2525 0%, #8f3a2d 55%, #ba6a4c 100%);
   --tok-keyword: #cf222e;
   --tok-string: #0a3069;
   --tok-number: #0550ae;
@@ -50,34 +51,34 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #1c1515;
-  --bg: #251d1d;
-  --card: #302626;
-  --surface: #2a2121;
-  --surface-2: #3e3232;
-  --border: #503c3c;
-  --track: #503c3c;
-  --text: #f3eae8;
-  --muted: #c9b5b3;
-  --accent: #a87c7c;
-  --accent-solid: #7e6363;
-  --accent-solid-hover: #6b5252;
-  --accent-text: #ddb9b9;
-  --accent-bg: rgba(168, 124, 124, 0.22);
-  --bar-a: #a87c7c;
-  --bar-b: #ddb9b9;
-  --prog-tint: #7e6363;
-  --green: #3fb950;
-  --green-bg: rgba(63, 185, 80, 0.15);
+  --page: #1b1210;
+  --bg: #241915;
+  --card: #2e211c;
+  --surface: #271c18;
+  --surface-2: #3a2a24;
+  --border: #4a3830;
+  --track: #4a3830;
+  --text: #f4ead9;
+  --muted: #cdbba3;
+  --accent: #ba6a4c;
+  --accent-solid: #a4533a;
+  --accent-solid-hover: #8f4430;
+  --accent-text: #e39a7e;
+  --accent-bg: rgba(186, 106, 76, 0.22);
+  --bar-a: #7d9570;
+  --bar-b: #a9c497;
+  --prog-tint: #ba6a4c;
+  --green: #9cbb8a;
+  --green-bg: rgba(96, 116, 86, 0.28);
   --red: #ff7b72;
   --red-bg: rgba(248, 81, 73, 0.14);
   --amber: #e3b341;
   --amber-bg: rgba(210, 153, 34, 0.16);
-  --code-bg: #251d1d;
+  --code-bg: #251b17;
   --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
-  --side-grad: linear-gradient(175deg, #2a2121 0%, #3e3232 55%, #503c3c 100%);
-  --hero-grad: linear-gradient(115deg, #3e3232 0%, #503c3c 52%, #7e6363 100%);
+  --side-grad: linear-gradient(175deg, #3a1414 0%, #4d1b1b 55%, #5e2020 100%);
+  --hero-grad: linear-gradient(115deg, #5e1f1f 0%, #7b2525 52%, #9b4a38 100%);
   --tok-keyword: #ff7b72;
   --tok-string: #a5d6ff;
   --tok-number: #79c0ff;
@@ -912,10 +913,10 @@ a {
 .btn.light {
   background: #fff;
   border-color: #fff;
-  color: #3e3232;
+  color: #7b2525;
 }
 .btn.light:hover {
-  background: #efe3e1;
+  background: #f5ebdc;
 }
 .btn.ghost-light {
   background: transparent;
@@ -1946,7 +1947,7 @@ a {
 }
 .lang-switch button[aria-pressed='true'] {
   background: #fff;
-  color: #3e3232;
+  color: #7b2525;
 }
 .lang-switch .abbr {
   display: none;
@@ -2008,7 +2009,7 @@ a {
 }
 .lang-pill[aria-pressed='true'] {
   background: #fff;
-  color: #3e3232;
+  color: #7b2525;
   border-color: #fff;
 }
 .hero :focus-visible {
@@ -2049,5 +2050,5 @@ a {
   color: var(--muted, #6b5b53);
 }
 .lang-card:hover {
-  border-color: var(--accent, #a87c7c);
+  border-color: var(--accent, #ba6a4c);
 }

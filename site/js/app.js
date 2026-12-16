@@ -1,12 +1,12 @@
 // App shell: sidebar, hash router, home dashboard, topic pages, progress UI, menu.
-import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261219';
-import * as store from './store.js?v=20261219';
-import { loadModel, unitForPath, prevNext, unitPath, JS_GUIDES, PY_GUIDES, JS_CHEATSHEETS, PY_CHEATSHEETS } from './curriculum.js?v=20261219';
-import { LANGS, getLang, setLang, hasChosenLang, langOfPath } from './lang.js?v=20261219';
-import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261219';
-import { decorateCode } from './runner.js?v=20261219';
-import { icon } from './icons.js?v=20261219';
-import { setupSearch } from './search.js?v=20261219';
+import { SITE_NAME, SITE_TAGLINE, REPO_URL } from './config.js?v=20261220';
+import * as store from './store.js?v=20261220';
+import { loadModel, unitForPath, prevNext, unitPath, JS_GUIDES, PY_GUIDES, JS_CHEATSHEETS, PY_CHEATSHEETS } from './curriculum.js?v=20261220';
+import { LANGS, getLang, setLang, hasChosenLang, langOfPath } from './lang.js?v=20261220';
+import { renderDocument, renderProblems, isProblemSet, learnProblems, routeFor } from './markdown.js?v=20261220';
+import { decorateCode } from './runner.js?v=20261220';
+import { icon } from './icons.js?v=20261220';
+import { setupSearch } from './search.js?v=20261220';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -546,9 +546,9 @@ function renderHome() {
     html(
       '<svg class="hero-art" viewBox="0 0 220 160" aria-hidden="true" focusable="false">' +
         '<circle cx="150" cy="70" r="62" fill="rgba(255,255,255,.14)"/><circle cx="190" cy="132" r="26" fill="rgba(255,255,255,.18)"/><circle cx="48" cy="38" r="14" fill="rgba(255,255,255,.2)"/>' +
-        '<rect x="62" y="34" width="116" height="86" rx="16" fill="#fff"/><rect x="62" y="34" width="116" height="20" rx="16" fill="#eadbd9"/><rect x="62" y="44" width="116" height="10" fill="#eadbd9"/>' +
-        '<circle cx="76" cy="44" r="3.5" fill="#a87c7c"/><circle cx="88" cy="44" r="3.5" fill="#7e6363"/><circle cx="100" cy="44" r="3.5" fill="#503c3c"/>' +
-        '<path d="M96 76l-14 14 14 14M144 76l14 14-14 14M126 70l-12 40" fill="none" stroke="#503c3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        '<rect x="62" y="34" width="116" height="86" rx="16" fill="#fff"/><rect x="62" y="34" width="116" height="20" rx="16" fill="#eee0cc"/><rect x="62" y="44" width="116" height="10" fill="#eee0cc"/>' +
+        '<circle cx="76" cy="44" r="3.5" fill="#ba6a4c"/><circle cx="88" cy="44" r="3.5" fill="#607456"/><circle cx="100" cy="44" r="3.5" fill="#7b2525"/>' +
+        '<path d="M96 76l-14 14 14 14M144 76l14 14-14 14M126 70l-12 40" fill="none" stroke="#7b2525" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     )
   );
   wrap.append(hero);
