@@ -26,6 +26,7 @@ Names follow one rule: `reverseWithStack` in the problem is `reverse_with_stack`
 | 7 | Trees and binary trees | [50 problems](../../05-data-structures/07-trees-and-binary-trees/problems.md) | [07_trees_and_binary_trees.py](07_trees_and_binary_trees.py) |
 | 8 | Binary search trees | [50 problems](../../05-data-structures/08-binary-search-trees/problems.md) | [08_binary_search_trees.py](08_binary_search_trees.py) |
 | 9 | Heaps and priority queues | [50 problems](../../05-data-structures/09-heaps-and-priority-queues/problems.md) | [09_heaps_and_priority_queues.py](09_heaps_and_priority_queues.py) |
+| 10 | Graph fundamentals | [50 problems](../../05-data-structures/10-graph-fundamentals/problems.md) | [10_graph_fundamentals.py](10_graph_fundamentals.py) |
 
 More topics are added one at a time, in the order of the course.
 

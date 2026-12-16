@@ -625,6 +625,11 @@
           "file": "09_heaps_and_priority_queues.py",
           "title": "Heaps and priority queues: 50 problems",
           "for": "05-data-structures/09-heaps-and-priority-queues"
+        },
+        {
+          "file": "10_graph_fundamentals.py",
+          "title": "Graph fundamentals: 50 problems",
+          "for": "05-data-structures/10-graph-fundamentals"
         }
       ]
     }
