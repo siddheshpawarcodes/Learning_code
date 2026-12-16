@@ -600,6 +600,11 @@
           "file": "04_stacks.py",
           "title": "Stacks: 50 problems",
           "for": "05-data-structures/04-stacks"
+        },
+        {
+          "file": "05_queues_and_deques.py",
+          "title": "Queues and deques: 50 problems",
+          "for": "05-data-structures/05-queues-and-deques"
         }
       ]
     }

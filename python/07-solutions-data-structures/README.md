@@ -21,6 +21,7 @@ Names follow one rule: `reverseWithStack` in the problem is `reverse_with_stack`
 | # | Topic | Problems | Python solutions |
 |---|---|---|---|
 | 4 | Stacks | [50 problems](../../05-data-structures/04-stacks/problems.md) | [04_stacks.py](04_stacks.py) |
+| 5 | Queues and deques | [50 problems](../../05-data-structures/05-queues-and-deques/problems.md) | [05_queues_and_deques.py](05_queues_and_deques.py) |
 
 More topics are added one at a time, in the order of the course.
 
